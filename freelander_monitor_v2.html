@@ -1,0 +1,2996 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FREELANDER 神行者 · 品牌与神行者8全周期舆情态势中枢 v2.0</title>
+<!-- ECharts 5.6.0 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+<style>
+  :root {
+    --bg-page: #f4f6f9;
+    --card-bg: #ffffff;
+    --card-hover: #fafbfc;
+    --ink-primary: #0f172a;
+    --ink-secondary: #475569;
+    --ink-muted: #94a3b8;
+    --border-light: #e2e8f0;
+    --border-card: rgba(226, 232, 240, 0.8);
+    
+    /* 英伦黛绿 + 科技靛蓝 */
+    --brand-dark: #0e5a52;
+    --brand-primary: #127267;
+    --brand-accent: #4f46e5;
+    --brand-cyan: #0891b2;
+    
+    --pos-color: #059669;
+    --pos-soft: #ecfdf5;
+    --neu-color: #64748b;
+    --neu-soft: #f1f5f9;
+    --neg-color: #e11d48;
+    --neg-soft: #fff1f2;
+    --warn-color: #d97706;
+    --warn-soft: #fffbeb;
+    
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 10px 25px -4px rgba(15, 23, 42, 0.08);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+  }
+
+  html[data-theme="dark"] {
+    --bg-page: #0b1120;
+    --card-bg: #131c2e;
+    --card-hover: #19243b;
+    --ink-primary: #f8fafc;
+    --ink-secondary: #cbd5e1;
+    --ink-muted: #64748b;
+    --border-light: #223049;
+    --border-card: #1f2b42;
+    
+    --brand-dark: #0f766e;
+    --brand-primary: #14b8a6;
+    --brand-accent: #6366f1;
+    --brand-cyan: #06b6d4;
+    
+    --pos-color: #10b981;
+    --pos-soft: #064e3b40;
+    --neu-color: #94a3b8;
+    --neu-soft: #1e293b;
+    --neg-color: #f43f5e;
+    --neg-soft: #88133740;
+    --warn-color: #f59e0b;
+    --warn-soft: #78350f40;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 25px -4px rgba(0, 0, 0, 0.6);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    padding: 16px 24px 36px;
+    transition: background-color 0.25s, color 0.25s;
+    line-height: 1.5;
+  }
+
+  /* 顶部导航与控制栏 */
+  header {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .brand-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .brand-badge {
+    background: linear-gradient(135deg, var(--brand-dark), var(--brand-accent));
+    color: #fff;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: 1px;
+    padding: 9px 15px;
+    border-radius: var(--radius-md);
+    box-shadow: 0 3px 8px rgba(14, 90, 82, 0.25);
+  }
+  .brand-title h1 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .brand-title .ver-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    background: var(--pos-soft);
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+  .brand-title p {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    background: var(--bg-page);
+    border-radius: var(--radius-md);
+    padding: 3px;
+    gap: 3px;
+  }
+  .nav-tab {
+    padding: 6px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    transition: all 0.2s;
+  }
+  .nav-tab:hover {
+    color: var(--ink-primary);
+  }
+  .nav-tab.active {
+    background: var(--card-bg);
+    color: var(--brand-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .header-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    background: var(--pos-soft);
+    color: var(--pos-color);
+  }
+  .status-pill.paused {
+    background: var(--warn-soft);
+    color: var(--warn-color);
+  }
+  .status-pill.spike {
+    background: var(--neg-soft);
+    color: var(--neg-color);
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: pulseAnim 1.6s infinite;
+  }
+  @keyframes pulseAnim {
+    0% { transform: scale(0.95); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+    100% { transform: scale(0.95); opacity: 1; }
+  }
+
+  .ctrl-select, .ctrl-btn {
+    font-family: inherit;
+    font-size: 12px;
+    padding: 6px 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    color: var(--ink-primary);
+    cursor: pointer;
+    outline: none;
+    transition: all 0.2s;
+  }
+  .ctrl-btn:hover {
+    background: var(--card-hover);
+    border-color: var(--brand-primary);
+  }
+  .ctrl-btn.primary {
+    background: var(--brand-dark);
+    color: #fff;
+    border-color: var(--brand-dark);
+  }
+  .ctrl-btn.primary:hover {
+    opacity: 0.9;
+  }
+
+  /* 顶部预警条横幅 */
+  #alertBanner {
+    display: none;
+    margin-bottom: 14px;
+    padding: 10px 18px;
+    border-radius: var(--radius-md);
+    background: var(--neg-soft);
+    border: 1px solid var(--neg-color);
+    color: var(--neg-color);
+    font-size: 13px;
+    font-weight: 600;
+    align-items: center;
+    justify-content: space-between;
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* 页面容器与 Tab */
+  .view-container {
+    display: none;
+  }
+  .view-container.active {
+    display: block;
+    animation: fadeIn 0.25s ease;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 卡片与网格体系 */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 14px 16px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .kpi-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .kpi-val {
+    font-size: 27px;
+    font-weight: 800;
+    margin: 6px 0 2px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  .kpi-val small {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+  }
+  .kpi-meta {
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .trend-up { color: var(--pos-color); font-weight: 600; }
+  .trend-down { color: var(--neg-color); font-weight: 600; }
+  .kpi-sparkline {
+    position: absolute;
+    right: 12px;
+    bottom: 10px;
+    width: 60px;
+    height: 28px;
+    opacity: 0.8;
+  }
+
+  .grid-3col {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-md);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    position: relative;
+  }
+  .card-title {
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .card-badge {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--bg-page);
+    color: var(--ink-secondary);
+  }
+  .chart-box {
+    width: 100%;
+    min-height: 240px;
+  }
+
+  /* 词云与热词标签 */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 4px;
+    align-content: flex-start;
+    min-height: 210px;
+  }
+  .topic-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    color: var(--ink-primary);
+  }
+  .topic-tag:hover {
+    background: var(--brand-primary);
+    color: #fff;
+    border-color: var(--brand-primary);
+    transform: scale(1.04);
+  }
+  .topic-tag .cnt {
+    font-size: 10px;
+    opacity: 0.75;
+    background: rgba(0,0,0,0.06);
+    padding: 1px 5px;
+    border-radius: 10px;
+  }
+
+  /* 信息流列表 */
+  .feed-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 380px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+  .feed-item {
+    background: var(--bg-page);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-left: 3px solid var(--neu-color);
+  }
+  .feed-item:hover {
+    background: var(--card-hover);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(2px);
+  }
+  .feed-item.pos { border-left-color: var(--pos-color); }
+  .feed-item.neg { border-left-color: var(--neg-color); }
+  .feed-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .feed-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+  .feed-badge.pos { background: var(--pos-soft); color: var(--pos-color); }
+  .feed-badge.neu { background: var(--neu-soft); color: var(--neu-color); }
+  .feed-badge.neg { background: var(--neg-soft); color: var(--neg-color); }
+  .feed-title {
+    font-weight: 600;
+    color: var(--ink-primary);
+    line-height: 1.45;
+  }
+
+  /* 议题簇堆叠条 */
+  .topic-cluster-item {
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--border-light);
+  }
+  .topic-cluster-item:last-child { border-bottom: none; }
+  .tc-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .tc-bar-wrap {
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    display: flex;
+    background: var(--bg-page);
+  }
+  .tc-segment { height: 100%; transition: width 0.3s; }
+
+  /* 筛选工作台 */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .search-input {
+    flex: 1;
+    min-width: 220px;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-light);
+    background: var(--card-bg);
+    color: var(--ink-primary);
+    font-size: 12px;
+    outline: none;
+  }
+  .feed-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .feed-table th, .feed-table td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-light);
+  }
+  .feed-table th {
+    background: var(--bg-page);
+    color: var(--ink-secondary);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  .feed-table tr:hover td {
+    background: var(--card-hover);
+    cursor: pointer;
+  }
+
+  /* 详情抽屉 Drawer */
+  .drawer-mask {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .drawer-mask.open {
+    display: block;
+    opacity: 1;
+  }
+  .drawer {
+    position: fixed;
+    top: 0; right: -460px; bottom: 0;
+    width: 440px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-lg);
+    z-index: 1001;
+    transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    overflow-y: auto;
+  }
+  .drawer.open {
+    right: 0;
+  }
+  .drawer-close {
+    align-self: flex-end;
+    font-size: 20px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--ink-muted);
+  }
+  .drawer-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-light);
+  }
+  .drawer-section h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    color: var(--ink-secondary);
+  }
+  .copy-box {
+    background: var(--bg-page);
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    font-size: 12px;
+    line-height: 1.6;
+    border: 1px solid var(--border-light);
+    color: var(--ink-primary);
+    position: relative;
+  }
+
+  /* 预警与信源设置项 */
+  .ops-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12.5px;
+  }
+  .source-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 12px;
+    background: var(--bg-page);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    font-size: 12.5px;
+  }
+  .status-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block; margin-right: 6px;
+  }
+  .status-dot.active { background: var(--pos-color); }
+  .status-dot.delay { background: var(--warn-color); }
+
+  /* 竞品监测与攻防作战卡 */
+  .comp-pill-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .comp-pill {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border-light);
+    background: var(--bg-page);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .comp-pill:hover {
+    border-color: var(--brand-primary);
+    color: var(--ink-primary);
+  }
+  .comp-pill.active {
+    background: var(--brand-dark);
+    color: #fff;
+    border-color: var(--brand-dark);
+  }
+  .threat-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 4px;
+  }
+  .threat-high { background: var(--neg-soft); color: var(--neg-color); }
+  .threat-med { background: var(--warn-soft); color: var(--warn-color); }
+  .threat-low { background: var(--neu-soft); color: var(--neu-color); }
+  .playbook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .playbook-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    position: relative;
+  }
+  .playbook-card.offense { border-left: 3px solid var(--brand-primary); }
+  .playbook-card.defense { border-left: 3px solid var(--brand-accent); }
+  .playbook-card.promo { border-left: 3px solid var(--warn-color); grid-column: span 2; }
+  .playbook-card h5 {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .playbook-card p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--ink-secondary);
+  }
+  @media(max-width: 900px) {
+    .playbook-grid { grid-template-columns: 1fr; }
+    .playbook-card.promo { grid-column: span 1; }
+  }
+  .toast-banner {
+    position: fixed;
+    bottom: 22px;
+    right: 24px;
+    z-index: 1200;
+    background: var(--ink-primary);
+    color: var(--card-bg);
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+    font-weight: 600;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.25s ease;
+  }
+  .toast-banner.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* 懂车帝/汽车之家 口碑对比样式 */
+  .koubei-hero {
+    display: grid;
+    grid-template-columns: 1.1fr 1.9fr;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .score-box {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 12px 14px;
+    background: var(--bg-page);
+    border-radius: var(--radius-sm);
+    margin-bottom: 12px;
+  }
+  .score-big {
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--brand-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .koubei-tags-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .k-tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .k-tag {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .k-tag.good { background: var(--pos-soft); color: var(--pos-color); }
+  .k-tag.bad { background: var(--neg-soft); color: var(--neg-color); }
+  .review-card {
+    background: var(--bg-page);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 13px 15px;
+    margin-bottom: 10px;
+  }
+  .review-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+  .portal-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+  .portal-badge.dcd { background: #fff7ed; color: #ea580c; border: 1px solid #fed7aa; }
+  .portal-badge.ah { background: #eff6ff; color: #2563eb; border: 1px solid #bfdbfe; }
+  .review-body {
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+  .review-body b.good-lbl { color: var(--pos-color); }
+  .review-body b.bad-lbl { color: var(--neg-color); }
+  @media(max-width: 1100px) {
+    .koubei-hero, .koubei-tags-split { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    margin-top: 24px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .footer-badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--border-light);
+    color: var(--ink-secondary);
+    font-weight: 600;
+    margin: 0 3px;
+  }
+
+  @media(max-width: 1280px) {
+    .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+    .grid-3col { grid-template-columns: 1fr; }
+    .grid-2col { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 顶部横幅 -->
+<div id="alertBanner">
+  <span id="alertBannerText">⚠️ 危机预警：神行者8 负面情感率触及预警红线，建议立即查看公关研判话术</span>
+  <button class="ctrl-btn" style="background:#fff;color:var(--neg-color);font-weight:700" onclick="switchTab('view-ops')">查看处置对策</button>
+</div>
+
+<!-- 顶栏导航 -->
+<header>
+  <div class="brand-group">
+    <div class="brand-badge">FREELANDER</div>
+    <div class="brand-title">
+      <h1>神行者8 · 品牌与产品舆情态势中枢 <span class="ver-badge">2026-12 全周期中枢 v2.0</span></h1>
+      <p>奇瑞 & 捷豹路虎「合资3.0」旗舰 ｜ 全网8大主流信源 ｜ 华为乾崑智驾 ADS 5 ｜ 骁龙8397 ｜ 800V高压增程</p>
+    </div>
+  </div>
+
+  <div class="nav-tabs">
+    <button class="nav-tab active" data-view="view-overview" onclick="switchTab('view-overview')">总览态势</button>
+    <button class="nav-tab" data-view="view-topics" onclick="switchTab('view-topics')">议题与事件</button>
+    <button class="nav-tab" data-view="view-feed" onclick="switchTab('view-feed')">实时舆情流</button>
+    <button class="nav-tab" data-view="view-compete" onclick="switchTab('view-compete')">竞品监测与攻防</button>
+    <button class="nav-tab" data-view="view-koubei" onclick="switchTab('view-koubei')">车主口碑对比</button>
+    <button class="nav-tab" data-view="view-ops" onclick="switchTab('view-ops')">预警与信源</button>
+  </div>
+
+  <div class="header-controls">
+    <div class="status-pill" id="livePill">
+      <span class="pulse-dot"></span> <span id="liveText">LIVE 实时监测</span>
+    </div>
+    <select class="ctrl-select" id="scopeSelect" onchange="onScopeChange()">
+      <option value="all">监测范围：全部</option>
+      <option value="product" selected>神行者8 车型专项</option>
+      <option value="brand">FREELANDER 品牌全局</option>
+    </select>
+    <select class="ctrl-select" id="timeWindowSelect" onchange="onTimeWindowChange()">
+      <option value="1h">窗口：近 1 小时</option>
+      <option value="24h" selected>窗口：近 24 小时</option>
+      <option value="7d">窗口：近 7 天</option>
+      <option value="30d">窗口：近 30 天</option>
+    </select>
+    <select class="ctrl-select" id="rateSelect" onchange="onRateChange()">
+      <option value="3000">3s</option>
+      <option value="5000" selected>5s</option>
+      <option value="10000">10s</option>
+    </select>
+    <button class="ctrl-btn" id="pauseBtn" onclick="togglePause()">⏸ 暂停</button>
+    <button class="ctrl-btn primary" id="refreshBtn" onclick="oneClickRefresh()" title="一键抓取最新公开新闻并刷新快照">🔄 一键更新</button>
+    <button class="ctrl-btn" onclick="exportBrief()">📥 导出日报</button>
+    <button class="ctrl-btn" id="themeToggleBtn" onclick="toggleTheme()">🌙 深色</button>
+    <span id="snapshotBadge" style="font-size:11px;color:var(--ink-muted);white-space:nowrap;">快照：基线</span>
+  </div>
+</header>
+
+<!-- ================= TAB 1: 总览态势 (view-overview) ================= -->
+<div class="view-container active" id="view-overview">
+  <!-- KPI 卡片网格 -->
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-header"><span>全网总声量</span><span>24H</span></div>
+      <div class="kpi-val"><span id="kpiTotalVol">12,480</span> <small>条</small></div>
+      <div class="kpi-meta"><span class="trend-up">▲ 8.4%</span> <span>较昨日同期</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,22 Q15,18 25,12 T50,8 T60,4" fill="none" stroke="var(--brand-primary)" stroke-width="2"/></svg>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header"><span>神行者8 车型声量</span><span>占比 68%</span></div>
+      <div class="kpi-val"><span id="kpiProdVol">8,490</span> <small>条</small></div>
+      <div class="kpi-meta"><span class="trend-up">▲ 12.1%</span> <span>轩辕奖热度溢出</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,24 Q12,20 28,14 T48,6 T60,2" fill="none" stroke="var(--brand-accent)" stroke-width="2"/></svg>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header"><span>正面情感率</span><span>NLP 聚合</span></div>
+      <div class="kpi-val" style="color:var(--pos-color)"><span id="kpiPosRate">64.2</span> <small>%</small></div>
+      <div class="kpi-meta"><span class="trend-up">▲ 2.5%</span> <span>乾崑ADS 5 好评拉升</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,20 Q20,15 35,9 T60,6" fill="none" stroke="var(--pos-color)" stroke-width="2"/></svg>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header"><span>负面舆情率</span><span>警戒线 18%</span></div>
+      <div class="kpi-val" id="kpiNegRateWrap" style="color:var(--neg-color)"><span id="kpiNegRate">14.8</span> <small>%</small></div>
+      <div class="kpi-meta"><span class="trend-down" id="kpiNegDelta">处于安全区间</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,8 Q15,12 30,16 T60,18" fill="none" stroke="var(--neg-color)" stroke-width="2"/></svg>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header"><span>综合健康指数 (NSR)</span><span>0-100</span></div>
+      <div class="kpi-val"><span id="kpiNsrIdx">72.4</span> <small>/100</small></div>
+      <div class="kpi-meta"><span class="trend-up">处于优良区间</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,22 Q20,12 40,8 T60,5" fill="none" stroke="var(--brand-cyan)" stroke-width="2"/></svg>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-header"><span>累计交付量基准</span><span>官方通报</span></div>
+      <div class="kpi-val"><span>1,680</span> <small>台</small></div>
+      <div class="kpi-meta"><span>11月交付约 1,104 台爬坡</span></div>
+      <svg class="kpi-sparkline" viewBox="0 0 60 28"><path d="M0,25 Q20,20 40,14 T60,8" fill="none" stroke="var(--warn-color)" stroke-width="2"/></svg>
+    </div>
+  </div>
+
+  <!-- 主图表 3 列网格 -->
+  <div class="grid-3col">
+    <!-- 左列：声量趋势 & 渠道占比 -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">
+          <span>① 全网声量与情感指数双轴走势</span>
+          <span class="card-badge">实时5分钟级粒度</span>
+        </div>
+        <div id="chartTrend" class="chart-box" style="height:250px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>② 8 大平台信源声量分布</span>
+          <span class="card-badge">抖音 / 微博 / 垂媒主导</span>
+        </div>
+        <div id="chartChannel" class="chart-box" style="height:230px;"></div>
+      </div>
+    </div>
+
+    <!-- 中列：情感环图 & 热度词云 -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card">
+        <div class="card-title">
+          <span>③ 情感倾向分布与健康度</span>
+          <span class="card-badge">NLP 智能识别</span>
+        </div>
+        <div id="chartSentiment" class="chart-box" style="height:250px;"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>④ 核心热议词云 (点击可下钻筛选)</span>
+          <span class="card-badge">2026-12 真实技术/舆论锚点</span>
+        </div>
+        <div class="tag-cloud" id="overviewTagCloud">
+          <!-- 动态渲染热词 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 右列：精选实时流 & 预警摘要 -->
+    <div style="display:flex;flex-direction:column;gap:14px;">
+      <div class="card" style="flex:1;">
+        <div class="card-title">
+          <span>⑤ 实时舆情动态流</span>
+          <span class="card-badge" id="feedCountBadge">最新 8 条</span>
+        </div>
+        <div class="feed-list" id="overviewFeedList">
+          <!-- 动态推入 -->
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">
+          <span>⑥ 焦点争议与公关关注点</span>
+          <span class="card-badge" style="color:var(--warn-color)">重点监测</span>
+        </div>
+        <div style="font-size:12px;line-height:1.6;color:var(--ink-secondary)">
+          <div style="margin-bottom:6px;">• <b>绿方标认知</b>：花30万级购买独立 FREELANDER 标而非传统路虎标，用户心智培育仍需沉淀。</div>
+          <div style="margin-bottom:6px;">• <b>保值率与权益降价</b>：上市限时权益 28.99 万起叠加免息政策，老盲订车主讨论保值率。</div>
+          <div>• <b>车重与能耗</b>：近3吨车重下 1.5T 增程器在极端工况下的油耗实测成为发烧友热评焦点。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TAB 2: 议题与事件 (view-topics) ================= -->
+<div class="view-container" id="view-topics">
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-title">
+        <span>全网核心议题簇情感结构与增速</span>
+        <span class="card-badge">按讨论量降序</span>
+      </div>
+      <div id="topicClusterContainer" style="margin-top:10px;">
+        <!-- 议题簇列表 -->
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>2026 全周期关键节点大事件与声量爆发轴</span>
+        <span class="card-badge">全景回顾</span>
+      </div>
+      <div id="chartMilestones" class="chart-box" style="height:360px;"></div>
+      <div style="margin-top:14px;padding:12px;border-radius:var(--radius-sm);background:var(--bg-page);font-size:12px;line-height:1.6;">
+        <b>大事件纪要：</b><br>
+        • 2026-03-31：上海品牌全球首秀，确立「合资3.0」模式豪华新能源地位。<br>
+        • 2026-08月中旬：大六座版开启预售，48小时小订破万。<br>
+        • 2026-09-03：全球上市发布会，限时权益价 28.99 万元起，12小时大定破 5,000 台。<br>
+        • 2026-09-19：大六座版全国批量交付开启。<br>
+        • 2026-10月底：阿那亚嘉年华大五座版全球上市并开启交付，累计交付达 1,680 台。<br>
+        • 2026-11-15：广州车展全系亮相，11月交付约 1,104 台，产能爬坡攻坚。<br>
+        • 2026-12：荣获第十四届轩辕奖「中国年度汽车」，专业奖项热度大幅攀升。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TAB 3: 实时舆情流工作台 (view-feed) ================= -->
+<div class="view-container" id="view-feed">
+  <div class="card">
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="feedSearchInput" placeholder="输入关键词检索（如：华为、轩辕奖、能耗、交付...）" oninput="applyFeedFilters()">
+      <select class="ctrl-select" id="filterSentiment" onchange="applyFeedFilters()">
+        <option value="all">全部情感倾向</option>
+        <option value="pos">仅看正面</option>
+        <option value="neu">仅看中性</option>
+        <option value="neg">仅看负面</option>
+      </select>
+      <select class="ctrl-select" id="filterChannel" onchange="applyFeedFilters()">
+        <option value="all">全部发布平台</option>
+        <option value="抖音">抖音</option>
+        <option value="微博">微博</option>
+        <option value="微信">微信</option>
+        <option value="汽车之家/懂车帝">汽车之家/懂车帝</option>
+        <option value="知乎">知乎</option>
+        <option value="B站">B站</option>
+        <option value="小红书">小红书</option>
+        <option value="今日头条">今日头条</option>
+      </select>
+      <select class="ctrl-select" id="filterTopic" onchange="applyFeedFilters()">
+        <option value="all">全部议题分类</option>
+        <option value="智驾座舱">智驾与座舱科技</option>
+        <option value="全地形底盘">全地形底盘与机械</option>
+        <option value="价格与权益">价格定位与权益政策</option>
+        <option value="交付与产能">交付进度与销量</option>
+        <option value="荣誉与口碑">行业奖项与口碑</option>
+      </select>
+      <button class="ctrl-btn" onclick="resetFeedFilters()">重置筛选</button>
+      <span style="font-size:12px;color:var(--ink-muted);margin-left:auto;" id="filterCountDisplay">匹配到 0 条</span>
+    </div>
+
+    <table class="feed-table">
+      <thead>
+        <tr>
+          <th style="width:110px;">时间</th>
+          <th style="width:90px;">平台/信源</th>
+          <th style="width:80px;">情感</th>
+          <th style="width:120px;">议题分类</th>
+          <th>内容摘要</th>
+          <th style="width:100px;">互动量</th>
+          <th style="width:70px;">操作</th>
+        </tr>
+      </thead>
+      <tbody id="feedTableBody">
+        <!-- 动态表格填充 -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ================= TAB 4: 竞品监测与攻防 (view-compete) ================= -->
+<div class="view-container" id="view-compete">
+  <div class="card" style="margin-bottom:14px;">
+    <div class="filter-bar" style="margin-bottom:0;">
+      <span style="font-size:13px;font-weight:700;margin-right:6px;">竞品监测阵营：</span>
+      <div class="comp-pill-bar" style="margin-bottom:0;" id="campFilterBar">
+        <button class="comp-pill active" onclick="setCompCamp('all', this)">全部 9 款车型</button>
+        <button class="comp-pill" onclick="setCompCamp('huawei', this)">华为智驾战线 (M7/M8/M9/豹8)</button>
+        <button class="comp-pill" onclick="setCompCamp('family', this)">家庭增程战线 (L6/L7/L8)</button>
+        <button class="comp-pill" onclick="setCompCamp('offroad', this)">硬派全地形战线 (豹8/坦克500 Hi4-Z)</button>
+      </div>
+      <span style="font-size:12px;color:var(--ink-muted);margin-left:auto;" id="compSummaryMeta">在监竞品：8 款直接/跨级竞品 ｜ 最高威胁：方程豹 豹8 · 问界M8 · 理想L8</span>
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-title">
+        <span>神行者8 vs 核心宿敌六维竞争力雷达</span>
+        <span class="card-badge" id="radarCompareLabel">神行者8 · 方程豹 豹8 · 问界M8 · 理想L8</span>
+      </div>
+      <div id="chartRadar" class="chart-box" style="height:320px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>9 大车型全网日均声量与情感指数 (NSR) 实时监测</span>
+        <span class="card-badge">随实时引擎动态更新</span>
+      </div>
+      <div id="chartCompeteBar" class="chart-box" style="height:320px;"></div>
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-title">
+        <span>在监竞品监测矩阵与威胁评级 (点击行切换攻防建议)</span>
+        <span class="card-badge">点击联动下钻</span>
+      </div>
+      <div style="font-size:12px;color:var(--ink-secondary);overflow-x:auto;">
+        <table class="feed-table" id="compMatrixTable">
+          <thead>
+            <tr>
+              <th>车型</th>
+              <th>价格带</th>
+              <th>实时声量</th>
+              <th>NSR</th>
+              <th>威胁</th>
+              <th>核心竞争锚点</th>
+            </tr>
+          </thead>
+          <tbody id="compMatrixBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>分竞品「一车一策」攻防作战卡</span>
+        <span class="card-badge" id="playbookActiveBadge">当前对标：方程豹 豹8</span>
+      </div>
+      <div class="comp-pill-bar" id="playbookSelector"></div>
+      <div id="playbookContent"></div>
+    </div>
+  </div>
+
+  <div class="grid-2col">
+    <div class="card">
+      <div class="card-title">
+        <span>竞品异动与分流舆情实时监测流</span>
+        <span class="card-badge">竞品动作追踪</span>
+      </div>
+      <div class="feed-list" id="compWatchFeed" style="max-height:260px;"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>全国省份舆情与关注热度排行 TOP 10</span>
+        <span class="card-badge">华东/华南高集中度</span>
+      </div>
+      <div id="chartRegion" class="chart-box" style="height:260px;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= TAB 5: 车主口碑对比 (view-koubei) ================= -->
+<div class="view-container" id="view-koubei">
+  <div class="card" style="margin-bottom:14px;">
+    <div class="filter-bar" style="margin-bottom:0;">
+      <span style="font-size:13px;font-weight:700;">懂车帝 / 汽车之家 车型口碑对标：</span>
+      <span style="font-size:12px;color:var(--ink-secondary);">对比车型：</span>
+      <select class="ctrl-select" id="koubeiCompSelect" onchange="renderKoubeiView()">
+        <option value="bao8" selected>方程豹 豹8（正面对标）</option>
+        <option value="wenjie_m8">问界M8</option>
+        <option value="lixiang_l8">理想L8</option>
+        <option value="tank500">坦克500 Hi4-Z</option>
+        <option value="lixiang_l7">理想L7</option>
+        <option value="wenjie_m7">问界M7</option>
+        <option value="lixiang_l6">理想L6</option>
+        <option value="wenjie_m9">问界M9</option>
+      </select>
+      <select class="ctrl-select" id="koubeiPortalFilter" onchange="renderKoubeiReviews()">
+        <option value="all">全部平台口碑（懂车帝 + 汽车之家）</option>
+        <option value="懂车帝">仅看 懂车帝 车主口碑</option>
+        <option value="汽车之家">仅看 汽车之家 车主口碑</option>
+      </select>
+      <select class="ctrl-select" id="koubeiModelFilter" onchange="renderKoubeiReviews()">
+        <option value="all">全部车型评价（本品 + 对标竞品）</option>
+        <option value="freelander8">仅看 神行者8 车主评价</option>
+        <option value="comp">仅看 当前对标竞品评价</option>
+      </select>
+      <span style="font-size:11.5px;color:var(--ink-muted);margin-left:auto;">注：口碑结构与评分维度参考懂车帝/汽车之家 5.0 分制车型口碑页规范</span>
+    </div>
+  </div>
+
+  <div class="koubei-hero">
+    <div class="card">
+      <div class="card-title">
+        <span>双平台综合口碑评分卡</span>
+        <span class="card-badge">5.0 分制</span>
+      </div>
+      <div id="koubeiScoreCards"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">
+        <span>7 大核心维度评分对比（外观 / 内饰 / 空间 / 智驾配置 / 动力续航 / 操控越野 / 性价比）</span>
+        <span class="card-badge" id="koubeiChartBadge">神行者8 vs 方程豹 豹8</span>
+      </div>
+      <div id="chartKoubeiDim" class="chart-box" style="height:260px;"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-title">
+      <span>车主口碑词云对比（本品 神行者8 vs 对标竞品 · 按提及频次权重渲染）</span>
+      <span class="card-badge">绿字=好评高频 · 红/橙字=槽点高频 · 点击词云可筛长评</span>
+    </div>
+    <div class="koubei-tags-split">
+      <div style="background:var(--bg-page);border-radius:var(--radius-sm);padding:12px 14px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--brand-primary);margin-bottom:8px;">神行者8 · 车主口碑词云</div>
+        <div class="tag-cloud" id="koubeiWordCloudSelf" style="min-height:140px;align-items:center;"></div>
+      </div>
+      <div style="background:var(--bg-page);border-radius:var(--radius-sm);padding:12px 14px;">
+        <div style="font-size:12.5px;font-weight:700;color:var(--brand-accent);margin-bottom:8px;" id="koubeiCloudCompTitle">方程豹 豹8 · 车主口碑词云</div>
+        <div class="tag-cloud" id="koubeiWordCloudComp" style="min-height:140px;align-items:center;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div class="card-title">
+      <span>车主高频「最满意」与「最不满意」口碑标签对比</span>
+      <span class="card-badge">垂媒口碑提炼</span>
+    </div>
+    <div class="koubei-tags-split" id="koubeiTagsSplit"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>认证车主结构化口碑长评（最满意 / 最不满意 / 用车实感）</span>
+      <span class="card-badge" id="koubeiReviewCount">0 条样本</span>
+    </div>
+    <div id="koubeiReviewList"></div>
+  </div>
+</div>
+
+<!-- ================= TAB 6: 预警与信源 (view-ops) ================= -->
+<div class="view-container" id="view-ops">
+  <div class="grid-2col">
+    <!-- 危机阈值与模拟器 -->
+    <div class="card">
+      <div class="card-title">
+        <span>舆情预警风控阈值与模拟演练</span>
+        <span class="card-badge">参数调优</span>
+      </div>
+      <div class="ops-slider-group">
+        <div class="slider-row">
+          <span>橙色关注警戒线（负面率）：<b id="orangeVal">18%</b></span>
+          <input type="range" min="10" max="25" value="18" oninput="document.getElementById('orangeVal').textContent=this.value+'%'">
+        </div>
+        <div class="slider-row">
+          <span>红色危机爆发线（负面率）：<b id="redVal">22%</b></span>
+          <input type="range" min="18" max="35" value="22" oninput="document.getElementById('redVal').textContent=this.value+'%'">
+        </div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button class="ctrl-btn" style="background:var(--neg-soft);color:var(--neg-color);border-color:var(--neg-color);font-weight:700" onclick="simulateSpike()">🚨 触发负面舆情突增模拟</button>
+        <button class="ctrl-btn" onclick="recoverBaseline()">🔄 恢复平稳基线</button>
+      </div>
+      <div style="margin-top:16px;font-size:12px;color:var(--ink-secondary);line-height:1.6;">
+        <b>处置规则：</b> 当全网负面率持续 15 分钟高于 18% 时，自动向品牌公关值班团队推送企业微信/钉钉告警；突破 22% 时，激活紧急研判委员会。
+      </div>
+    </div>
+
+    <!-- 公关研判与官方口径卡片 -->
+    <div class="card">
+      <div class="card-title">
+        <span>官方公关与新媒体统一回应口径库</span>
+        <span class="card-badge">一键复制</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;max-height:300px;overflow-y:auto;">
+        <div class="copy-box">
+          <b>【针对“FREELANDER新标与无路虎绿方标”疑虑】：</b><br>
+          “神行者作为奇瑞捷豹路虎合资3.0打造的独立豪华新能源品牌，全面承袭捷豹路虎78年英伦全地形调校底蕴与整车豪华工艺，同时深度融合中国顶级三电与华为高阶智能生态，是面向电动化时代的全新豪华新物种。”
+          <button class="ctrl-btn" style="position:absolute;right:8px;top:8px;padding:2px 8px;font-size:11px;" onclick="copyText(this)">复制</button>
+        </div>
+        <div class="copy-box">
+          <b>【针对“大车身亏电油耗与续航”顾虑】：</b><br>
+          “神行者8搭载全域800V高压增程架构及宁德时代60.3kWh骁遥电池，CLTC纯电续航达310公里，日常通勤实现全电化；综合续航超1200公里，并经高寒高热极地严苛实测，兼顾极致脱困动力与低电耗表现。”
+          <button class="ctrl-btn" style="position:absolute;right:8px;top:8px;padding:2px 8px;font-size:11px;" onclick="copyText(this)">复制</button>
+        </div>
+        <div class="copy-box">
+          <b>【针对“价格权益变动与保值率”声音】：</b><br>
+          “上市发布的28.99万元起为官方限时大定专属权益方案，致力于让首批车主以最优体验步入豪华智能全地形时代；品牌坚持以全系超百项标配与长期高价值服务体系守护用户全生命周期资产。”
+          <button class="ctrl-btn" style="position:absolute;right:8px;top:8px;padding:2px 8px;font-size:11px;" onclick="copyText(this)">复制</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2col" style="margin-top:14px;">
+    <!-- 信源采集监控表 -->
+    <div class="card">
+      <div class="card-title">
+        <span>全网 8 大信源抓取爬虫与 API 心跳</span>
+        <span class="card-badge">健康度 100%</span>
+      </div>
+      <div id="sourcesMonitorContainer">
+        <!-- 信源状态卡 -->
+      </div>
+    </div>
+
+    <!-- 数据源接入与开发规范 -->
+    <div class="card">
+      <div class="card-title">
+        <span>生产级实时数据流对接 (WebSocket / SSE)</span>
+        <span class="card-badge">开发者通道</span>
+      </div>
+      <div style="font-size:12px;color:var(--ink-secondary);line-height:1.6;">
+        <p>页面预留了标准 JSON 导入接口与实时推流回调。将 <code>tick()</code> 中的演进逻辑替换为如下客户端连接即可接入真实生产数据流：</p>
+        <pre style="background:var(--bg-page);padding:8px;border-radius:6px;margin:8px 0;font-size:11px;overflow-x:auto;">
+const socket = new WebSocket('wss://api.freelander.com/v1/monitor/stream');
+socket.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  ingestLiveData(data); // 更新图表与推送流
+};</pre>
+        <div style="display:flex;gap:10px;margin-top:10px;">
+          <button class="ctrl-btn" onclick="triggerJsonImport()">📂 导入自定义舆情 JSON</button>
+          <button class="ctrl-btn" onclick="resetDemoData()">🔄 重置模拟器数据</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= 详情抽屉 Drawer ================= -->
+<div class="drawer-mask" id="drawerMask" onclick="closeDrawer()"></div>
+<div class="drawer" id="detailDrawer">
+  <button class="drawer-close" onclick="closeDrawer()">×</button>
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+    <span class="feed-badge pos" id="drawerBadge">正面</span>
+    <span style="font-size:12px;color:var(--ink-muted);" id="drawerTime">2026-12-14 10:15</span>
+  </div>
+  <h3 style="font-size:15px;line-height:1.5;margin-bottom:12px;" id="drawerTitle">神行者8 荣获第十四届轩辕奖中国年度汽车</h3>
+  
+  <div class="drawer-section">
+    <h4>来源与传播指标</h4>
+    <div style="font-size:12.5px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <div>发布平台：<b id="drawerPlatform">懂车帝</b></div>
+      <div>发布作者：<b id="drawerAuthor">汽车商业评论</b></div>
+      <div>全网阅读/播放：<b id="drawerReads">12.8万</b></div>
+      <div>互动/转发量：<b id="drawerEngage">3,420</b></div>
+    </div>
+  </div>
+
+  <div class="drawer-section">
+    <h4>情感模型判定理由</h4>
+    <p style="font-size:12.5px;line-height:1.6;color:var(--ink-secondary);" id="drawerReason">
+      文本明确赞赏神行者8作为合资3.0车型的全地形与华为ADS 5智能融合表现，情绪置信度 0.94，判定为高权重正面声量。
+    </p>
+  </div>
+
+  <div class="drawer-section">
+    <h4>推荐应对动作</h4>
+    <div class="copy-box" id="drawerAction">
+      【正向扩散建议】建议官方微博、微信公众号及经销商矩阵号积极转发该专业背书内容，突出评委会对“机械底盘与高阶智驾双优”的评价。
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px;">
+      <button class="ctrl-btn primary" onclick="alert('已加入重点追踪舆情工单池！')">📌 加入处置工作台</button>
+      <button class="ctrl-btn" onclick="copyDrawerAction()">复制策略建议</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-banner" id="toastBanner"></div>
+
+<!-- 底部声明 -->
+<footer>
+  <b>FREELANDER 神行者8 全周期舆情动态监测中心 v2.0</b> ｜ 覆盖维度：
+  <span class="footer-badge">总网声量</span>
+  <span class="footer-badge">NLP情感结构</span>
+  <span class="footer-badge">渠道分布</span>
+  <span class="footer-badge">热词下钻</span>
+  <span class="footer-badge">议题增速</span>
+  <span class="footer-badge">竞品矩阵</span>
+  <span class="footer-badge">危机风控</span>
+  <br>
+  声明：本页面为面向品牌公关与市场决策的<strong>高保真动态演示大屏</strong>。历史节点基于公开客观报道（2026年9月上市、华为乾崑ADS 5、骁龙8397、46.3英寸8K屏、轩辕奖年度汽车等真实事实），运行期间数值新增由内置平滑演进引擎模拟。
+</footer>
+
+<script src="./live_data.js"></script>
+<script>
+/* ================= 1. 2026-12 真实基线与状态库 ================= */
+const CHANNELS = ['抖音', '微博', '微信', '汽车之家/懂车帝', '知乎', 'B站', '小红书', '今日头条'];
+const TOPICS = ['智驾座舱', '全地形底盘', '价格与权益', '交付与产能', '荣誉与口碑'];
+
+// 9 大车型竞品监测与攻防数据库（2026-12 真实定位与参数基线）
+const COMPETITOR_MODELS = [
+  {
+    id: 'freelander8',
+    name: '神行者8',
+    camp: 'self',
+    price: '28.99–45.99万',
+    vol: 8490,
+    nsr: 72.4,
+    threat: 'self',
+    threatLabel: '我方基准',
+    anchor: '华为ADS 5 + 46.3寸8K屏 + 三把锁/800V增程',
+    radar: [94, 98, 95, 76, 91, 90],
+    color: '#0e5a52'
+  },
+  {
+    id: 'bao8',
+    name: '方程豹 豹8',
+    camp: 'offroad',
+    camps: ['huawei', 'offroad'],
+    price: '37.98–42.78万',
+    vol: 9650,
+    nsr: 75.8,
+    threat: 'high',
+    threatLabel: '高威胁 · 正面宿敌',
+    anchor: '比亚迪DMO + 云辇-P + 华为乾崑ADS双激光雷达',
+    radar: [92, 93, 84, 82, 86, 81],
+    color: '#e11d48',
+    strength: '同属“华为智驾+硬派越野”赛道，借助比亚迪渠道密度与2026闪充版概念在40万级方盒子市场声量极高。',
+    offense: '【打机械底蕴与座舱代差】神行者8起步权益价28.99万起比豹8低近9万元，且拥有捷豹路虎78年全地形闭式双腔空悬+±10°后轮转向（转弯半径≤5.15m），全系800V增程纯电310km（60.3kWh骁遥电池）大幅领先豹8纯电续航；座舱46.3英寸8K远端屏+骁龙8397视觉与算力代差明显。',
+    defense: '【守住品牌与城市舒适】面对豹8“比亚迪三电口碑”，强调神行者8宁德时代60.3kWh+6C超充的冬季稳定性，以及承载式全地形车身在城市铺装路面的NVH静谧性与豪华驾乘质感（非大梁车共振）。',
+    promo: '针对对比豹8的意向客群，主推“大定置换补贴+赠送全地形拓展包”，锁定30-37万预算甜点区间截流。'
+  },
+  {
+    id: 'tank500',
+    name: '坦克500 Hi4-Z',
+    camp: 'offroad',
+    camps: ['offroad'],
+    price: '37.50–38.50万',
+    vol: 7820,
+    nsr: 73.1,
+    threat: 'med',
+    threatLabel: '中威胁 · 越野分流',
+    anchor: '200km+纯电解耦四驱 + 645kW + Coffee Pilot 4',
+    radar: [85, 94, 80, 84, 85, 82],
+    color: '#d97706',
+    strength: '长城越野圈层基本盘稳固，Hi4-Z解决长续航痛点，VLA大模型智驾补齐了传统硬派车智能化短板。',
+    offense: '【打智驾第一梯队与豪华感】直接对比华为乾崑ADS 5（896线双光路激光雷达）全场景无图领航的行业公认成熟度，以及310km CLTC纯电续航（比Hi4-Z多约100km）和800V 6C超充效率；英伦豪华NAPPA内饰与轩辕奖年度车背书更具都市豪华感。',
+    defense: '【回应解耦/硬派质疑】神行者8全系配备前中后三把锁+i-ATS智能全地形+900mm涉水深度+采埃孚AI道路感知，95%用户自驾穿越工况下脱困能力拉满且兼具城市公路舒适。',
+    promo: '在华北、西北越野圈层试驾会中增加“非铺装+城区智驾”双场景对比试驾，破除纯硬派刻板印象。'
+  },
+  {
+    id: 'wenjie_m8',
+    name: '问界M8',
+    camp: 'huawei',
+    camps: ['huawei', 'family'],
+    price: '37.00–43.00万',
+    vol: 10420,
+    nsr: 77.2,
+    threat: 'high',
+    threatLabel: '高威胁 · 预算重叠',
+    anchor: '鸿蒙智行高端旗舰 + 全家桶智驾生态',
+    radar: [97, 74, 93, 92, 93, 79],
+    color: '#4f46e5',
+    strength: '承接M9光环与华为线下门店超强自然客流，鸿蒙座舱流转生态与品牌信任度处于高位。',
+    offense: '【打全地形能力与入门门槛】同等华为乾崑ADS 5高阶智驾体验下，神行者8限时权益价28.99万起比M8低近8万元；且神行者8独有路虎底盘基因、三把锁、±10°后轮转向与900mm涉水，满足M8无法覆盖的露营/冰雪/非铺装全场景。',
+    defense: '【应对门店渠道差距】针对用户顾虑新品牌服务网点，重点展示奇瑞捷豹路虎联合交付中心与专属管家上门取送车服务承诺，消除维保焦虑。',
+    promo: '对持有华为/问界试驾凭证的跨店对比客户，提供“48小时深度全地形+智驾试驾”与高额置换礼。'
+  },
+  {
+    id: 'lixiang_l8',
+    name: '理想L8',
+    camp: 'family',
+    camps: ['family'],
+    price: '36.98–42.98万',
+    vol: 9120,
+    nsr: 74.6,
+    threat: 'high',
+    threatLabel: '高威胁 · 六座主敌',
+    anchor: '2026新款800V主动悬架 + 自研高阶智驾 + 家庭六座',
+    radar: [89, 72, 91, 90, 96, 81],
+    color: '#0891b2',
+    strength: '六座家庭SUV心智统治力极强，2026款升级底盘与智驾后产品力均衡，保值率与口碑基盘深厚。',
+    offense: '【打六座性价比与底盘安全】神行者8大六座权益价29.99万起，比新款L8低6-7万；且全系60.3kWh大电池（CLTC 310km纯电）支持6C超充，配合路虎高强度车身与三把锁+后轮转向，兼顾奶爸舒适与全家远行安全冗余。',
+    defense: '【应对冰箱彩电大沙发】突出神行者8二排独立航空零重力座椅、46.3英寸8K全景远端屏+后排娱乐联动，以及华为乾崑ADS 5在复杂城区博弈中的领先口碑。',
+    promo: '针对六座二胎家庭推出“金融2年0息+原厂户外露营套件”，强化“比L8更野、更省、更安全”的家庭旗舰标签。'
+  },
+  {
+    id: 'lixiang_l7',
+    name: '理想L7',
+    camp: 'family',
+    camps: ['family'],
+    price: '30.18–37.98万',
+    vol: 7680,
+    nsr: 70.5,
+    threat: 'med',
+    threatLabel: '中威胁 · 五座重叠',
+    anchor: '豪华大五座魔毯空悬 + 皇后座舒适体验',
+    radar: [86, 70, 89, 88, 95, 84],
+    color: '#0284c7',
+    strength: '30万级大五座标杆，终端优惠成熟，家庭用户决策门槛低。',
+    offense: '【打5185mm大车身与大五座全能性】神行者8大五座权益价28.99万起直接切入L7腹地，轴距3040mm、车身超2米宽，配备闭式双腔空悬+采埃孚AI道路感知，滤震不输魔毯同时多出华为ADS 5与硬派越野能力。',
+    defense: '【回应车重与油耗对比】明确60.3kWh超大电池可实现一周一充纯电通勤，城市零油耗体验直接对冲整备质量差异。',
+    promo: '重点推广大五座版“阿那亚户外美学”生活方式，吸引不甘于“纯奶爸车”审美的年轻新中产。'
+  },
+  {
+    id: 'wenjie_m7',
+    name: '问界M7',
+    camp: 'huawei',
+    camps: ['huawei', 'family'],
+    price: '24.98–32.98万',
+    vol: 10850,
+    nsr: 74.0,
+    threat: 'med',
+    threatLabel: '中威胁 · 价格下探',
+    anchor: '国民级华为智驾家用SUV · 走量基石',
+    radar: [93, 66, 86, 87, 88, 92],
+    color: '#6366f1',
+    strength: '25-30万区间性价比极高，华为智驾国民认知度最高，月销基盘大。',
+    offense: '【打级别压制与机械质感】引导预算30万左右客户“加一点上旗舰”：神行者8车长5185mm/轴距3040mm体量高一个级别，全系标配双腔空悬、后轮转向、800V架构与路虎全地形底盘，机械规格完全越级。',
+    defense: '【区分“街车”与“英伦豪华”】强化神行者8的轩辕奖年度车荣誉、巴黎钉纹实体按键与独特造型辨识度，避免街车审美疲劳。',
+    promo: '在M7顶配（30万+）用户群中精准投放“同价升级800V+空悬+双激光雷达旗舰”对比物料。'
+  },
+  {
+    id: 'lixiang_l6',
+    name: '理想L6',
+    camp: 'family',
+    camps: ['family'],
+    price: '24.98–27.98万',
+    vol: 8960,
+    nsr: 72.0,
+    threat: 'low',
+    threatLabel: '低威胁 · 错位向上',
+    anchor: '25万级家庭大五座爆款 · 高得房率',
+    radar: [82, 65, 84, 85, 89, 94],
+    color: '#14b8a6',
+    strength: '25万级价格极具杀伤力，走量能力强。',
+    offense: '【打消费升级降维打击】针对考虑L6 Max（27.98万）的客户，仅需加1万即可触达神行者8权益入门版（28.99万），获得310km纯电续航、空悬、华为ADS 5与中大型旗舰尺寸，质价比反超。',
+    defense: '【守住30万豪华定位】不与L6拼低价，坚持“入门即超配156项”的豪华科技调性。',
+    promo: '主打“28.99万起+2年0息”，降低L6潜在增换购客户的月供升级门槛。'
+  },
+  {
+    id: 'wenjie_m9',
+    name: '问界M9',
+    camp: 'huawei',
+    camps: ['huawei'],
+    price: '46.98–56.98万',
+    vol: 11200,
+    nsr: 79.5,
+    threat: 'low',
+    threatLabel: '参考标杆 · 向上对标',
+    anchor: '50万级科技豪华旗舰天花板',
+    radar: [98, 72, 96, 97, 96, 72],
+    color: '#7c3aed',
+    strength: '50万级销量与声量标杆，品牌高度与社交属性极强。',
+    offense: '【打“半价平替+更强越野”】神行者8高配不到M9七折价格，却同样拥有华为乾崑ADS 5（896线激光雷达）、46.3寸8K全景屏与高通8397旗舰算力，同时具备M9不具备的硬核三把锁越野能力。',
+    defense: '【承接M9预算溢出客群】面向喜欢M9智能科技但预算控制在35-42万、且偏好硬朗方盒子造型的买家做精准承接。',
+    promo: '突出“35万级享50万级智驾与座舱体验”的价值锚点宣传。'
+  }
+];
+
+const COMP_WATCH_FEED = [
+  { time: '10:22', model: '方程豹 豹8', threat: 'high', title: '豹8 2026闪充版在华东多地推出置换补贴，强调“华为ADS+云辇-P”40万级方盒子标杆', tag: '渠道促销异动' },
+  { time: '10:14', model: '问界M8', threat: 'high', title: '问界M8 周度新增锁单环比上涨9%，门店主推“鸿蒙全家桶”吸引37万级家庭客群', tag: '订单分流预警' },
+  { time: '10:05', model: '理想L8', threat: 'high', title: '2026款理想L8 800V主动悬架版首批媒体长测解禁，公路滤震与六座空间获高赞', tag: '媒体口碑冲击' },
+  { time: '09:51', model: '坦克500 Hi4-Z', threat: 'med', title: '坦克500 Hi4-Z 搭载VLA大模型智驾开启阿拉善冬季实测，硬派圈层热度回升', tag: '技术对标动态' },
+  { time: '09:36', model: '问界M7 / 理想L6', threat: 'med', title: '25-30万级家用SUV年底冲量促销升温，部分下沉市场客户出现预算回缩观望', tag: '价格带挤压' }
+];
+
+let currentCompCamp = 'all';
+let currentPlaybookId = 'bao8';
+
+// 议题簇基线
+const TOPIC_CLUSTERS = [
+  { name: '华为乾崑智驾 ADS 5 & 896线激光雷达', total: 3820, pos: 76, neu: 18, neg: 6, growth: '+18.4%' },
+  { name: '46.3英寸 8K 全景远端屏与座舱芯片 8397', total: 2950, pos: 82, neu: 14, neg: 4, growth: '+12.6%' },
+  { name: '轩辕奖「中国年度汽车」奖项背书', total: 2410, pos: 88, neu: 10, neg: 2, growth: '+45.2%' },
+  { name: '800V增程 + 60.3kWh骁遥电池及能耗讨论', total: 2180, pos: 58, neu: 28, neg: 14, growth: '+6.1%' },
+  { name: '三把锁 + 闭式双腔空悬 + ±10°后轮转向', total: 1940, pos: 79, neu: 16, neg: 5, growth: '+9.3%' },
+  { name: '限时权益价 28.99万起与保值率讨论', total: 1650, pos: 42, neu: 34, neg: 24, growth: '+3.2%' },
+  { name: 'FREELANDER 新车标与路虎品牌心智认知', total: 1420, pos: 44, neu: 38, neg: 18, growth: '+4.5%' },
+  { name: '累计交付 1,680 台及 11月交付爬坡进展', total: 1190, pos: 48, neu: 36, neg: 16, growth: '+8.0%' }
+];
+
+// 核心热词字典（真实锚点）
+const HOT_WORDS = [
+  { w: '轩辕奖年度车', v: 98, t: '荣誉与口碑' },
+  { w: '华为乾崑 ADS 5', v: 95, t: '智驾座舱' },
+  { w: '46.3英寸8K屏', v: 88, t: '智驾座舱' },
+  { w: '骁龙8397', v: 82, t: '智驾座舱' },
+  { w: '60.3kWh骁遥电池', v: 78, t: '全地形底盘' },
+  { w: '800V高压增程', v: 75, t: '全地形底盘' },
+  { w: '双腔空气悬架', v: 71, t: '全地形底盘' },
+  { w: '三把锁', v: 69, t: '全地形底盘' },
+  { w: '限时权益28.99万', v: 66, t: '价格与权益' },
+  { w: '后轮转向±10°', v: 63, t: '全地形底盘' },
+  { w: '大五座/大六座', v: 60, t: '智驾座舱' },
+  { w: '合资3.0', v: 56, t: '荣誉与口碑' },
+  { w: '近3吨车重油耗', v: 52, t: '全地形底盘' },
+  { w: '保值率讨论', v: 48, t: '价格与权益' },
+  { w: '路虎绿方标心智', v: 44, t: '荣誉与口碑' },
+  { w: '累计交付1,680台', v: 41, t: '交付与产能' }
+];
+
+// 精选舆情库模板（真实背景锚点）
+const FEED_ITEMS = [
+  {
+    id: 1,
+    time: '10:24',
+    channel: '汽车之家/懂车帝',
+    author: '汽车商业评论',
+    senti: 'pos',
+    topic: '荣誉与口碑',
+    title: '神行者8 荣膺第十四届轩辕奖「中国年度汽车」，评委盛赞其合资新范式与机械智驾兼备',
+    reads: '14.2万',
+    engage: '3,840',
+    reason: '行业顶级权威奖项背书，对品牌美誉度与高端产品力有强拉升作用。',
+    action: '推荐全渠道矩阵号跟进转发，提炼评委会核心颁奖词做二次海报宣发。'
+  },
+  {
+    id: 2,
+    time: '10:21',
+    channel: '抖音',
+    author: '极速车评老张',
+    senti: 'pos',
+    topic: '智驾座舱',
+    title: '实测神行者8 华为乾崑ADS 5 广州城区高阶领航，896线双光路激光雷达暗光避障极稳',
+    reads: '26.8万',
+    engage: '9,250',
+    reason: '华为智驾头部表现获得一线车评人高赞，强化科技标签。',
+    action: '将优质实测切片收录进官方智驾案例库，加强终端销售物料应用。'
+  },
+  {
+    id: 3,
+    time: '10:18',
+    channel: '知乎',
+    author: '汽车工程师Kimi',
+    senti: 'neu',
+    topic: '全地形底盘',
+    title: '深度拆解神行者8：近3吨车重配备60.3kWh骁遥大电池，1.5T增程器亏电油耗表现究竟如何？',
+    reads: '8.4万',
+    engage: '1,420',
+    reason: '硬核技术派客观分析车重、电池与增程器匹配效率，偏向理性技术探讨。',
+    action: '安排技术工程师撰写长图文《800V高压增程的能量拓扑》，以实测数据回应。'
+  },
+  {
+    id: 4,
+    time: '10:15',
+    channel: '微博',
+    author: '车圈爆料哥',
+    senti: 'neg',
+    topic: '价格与权益',
+    title: '部分早期盲订车主讨论限时权益价28.99万起与首付免息政策，担忧新车保值率承压',
+    reads: '11.5万',
+    engage: '2,180',
+    reason: '权益促销引发老车主心理落差，易引发保值率争议。',
+    action: '统一终端客服口径，强调首批盲订专享的终身质保与高端充电积分权益。'
+  },
+  {
+    id: 5,
+    time: '10:11',
+    channel: 'B站',
+    author: '科技美学阿伟',
+    senti: 'pos',
+    topic: '智驾座舱',
+    title: '这块46.3英寸8K全景远端屏绝了！高通骁龙8397流畅度对比新势力第一梯队',
+    reads: '18.9万',
+    engage: '5,600',
+    reason: '座舱视觉震撼度高，年轻科技极客群体评价正面。',
+    action: '鼓励科技数码博主参与“神行者8未来座舱挑战赛”，扩大破圈影响力。'
+  },
+  {
+    id: 6,
+    time: '10:06',
+    channel: '微信',
+    author: '车市独家观察',
+    senti: 'neu',
+    topic: '交付与产能',
+    title: '神行者8 累计交付达1,680台，11月交付约1,104台，常熟智造工厂正全速爬坡',
+    reads: '5.2万',
+    engage: '890',
+    reason: '客观报道新品牌首款车型的产能爬坡与交付节奏。',
+    action: '官方定期发布《交付周报》保持信息透明度，稳定待交付用户心态。'
+  },
+  {
+    id: 7,
+    time: '09:58',
+    channel: '小红书',
+    author: '名媛爱露营',
+    senti: 'pos',
+    topic: '全地形底盘',
+    title: '开神行者8去安吉竹海越野露营！三把锁和双腔空悬真的让我这个新手很有安全感',
+    reads: '9.3万',
+    engage: '4,110',
+    reason: '轻越野户外生活方式种草，女性用户关注度提升。',
+    action: '推动生活方式类 KOL 进行精致户外轻越野联名企划。'
+  },
+  {
+    id: 8,
+    time: '09:45',
+    channel: '今日头条',
+    author: '老司机聊合资',
+    senti: 'neg',
+    topic: '荣誉与口碑',
+    title: '合资3.0时代，神行者8没有用经典路虎绿方标，消费者买单意愿还需要多久培育？',
+    reads: '16.7万',
+    engage: '3,020',
+    reason: '传统品牌认知惯性导致的质疑，属于品牌新标必经的阵痛期。',
+    action: '加大公关传播关于“捷豹路虎78年英伦全地形基因赋能”的技术传承叙事。'
+  }
+];
+
+let globalState = {
+  isPaused: false,
+  isSpike: false,
+  timer: null,
+  rate: 5000,
+  scope: 'product',
+  timeWindow: '24h',
+  totalVol: 12480,
+  prodVol: 8490,
+  posRate: 64.2,
+  negRate: 14.8,
+  neuRate: 21.0,
+  nsrIdx: 72.4,
+  channelsData: [26, 21, 16, 14, 8, 7, 5, 3], // 百分比
+  regionData: [
+    { name: '广东', value: 1820 },
+    { name: '浙江', value: 1540 },
+    { name: '江苏', value: 1390 },
+    { name: '上海', value: 1180 },
+    { name: '北京', value: 960 },
+    { name: '山东', value: 890 },
+    { name: '四川', value: 760 },
+    { name: '湖北', value: 680 },
+    { name: '河南', value: 590 },
+    { name: '福建', value: 520 }
+  ],
+  trendTime: [],
+  trendVol: [],
+  trendNsr: [],
+  feedList: [...FEED_ITEMS]
+};
+
+// 预填充趋势数据
+(function initTrendData() {
+  const now = Date.now();
+  for (let i = 24; i >= 0; i--) {
+    const d = new Date(now - i * 3600000);
+    globalState.trendTime.push(d.getHours() + ':00');
+    globalState.trendVol.push(Math.round(400 + Math.random() * 260));
+    globalState.trendNsr.push(Math.round(68 + Math.random() * 8));
+  }
+})();
+
+/* ================= 2. ECharts 实例初始化与封装 ================= */
+let chartTrend, chartChannel, chartSentiment, chartRadar, chartCompeteBar, chartRegion, chartMilestones, chartKoubeiDim;
+
+function initCharts() {
+  if (typeof echarts === 'undefined') {
+    document.querySelectorAll('.chart-box').forEach(el => {
+      el.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--ink-muted);font-size:12px;background:var(--bg-page);border-radius:8px;padding:16px;text-align:center;">图表引擎 (ECharts CDN) 离线或加载受限，请检查网络后刷新</div>';
+    });
+    return;
+  }
+  try {
+    // 1. 趋势图
+    chartTrend = echarts.init(document.getElementById('chartTrend'));
+    renderTrendChart();
+
+    // 2. 渠道分布玫瑰/环形
+    chartChannel = echarts.init(document.getElementById('chartChannel'));
+    renderChannelChart();
+
+    // 3. 情感分布环图
+    chartSentiment = echarts.init(document.getElementById('chartSentiment'));
+    renderSentimentChart();
+
+    // 4. 竞品雷达图
+    chartRadar = echarts.init(document.getElementById('chartRadar'));
+    renderRadarChart();
+
+    // 5. 竞品条形图
+    chartCompeteBar = echarts.init(document.getElementById('chartCompeteBar'));
+    renderCompeteBarChart();
+
+    // 6. 地域排行图
+    chartRegion = echarts.init(document.getElementById('chartRegion'));
+    renderRegionChart();
+
+    // 7. 里程碑大事件图
+    chartMilestones = echarts.init(document.getElementById('chartMilestones'));
+    renderMilestonesChart();
+
+    // 8. 懂车帝/汽车之家 口碑7维对比图
+    chartKoubeiDim = echarts.init(document.getElementById('chartKoubeiDim'));
+    renderKoubeiView();
+  } catch (err) {
+    console.error('Chart init error:', err);
+  }
+}
+
+function renderTrendChart() {
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  chartTrend.setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['小时声量', '健康度 NSR'], top: 0, textStyle: { color: dark ? '#cbd5e1' : '#475569', fontSize: 11 } },
+    grid: { left: 45, right: 40, top: 32, bottom: 25 },
+    xAxis: {
+      type: 'category',
+      data: globalState.trendTime,
+      axisLabel: { color: dark ? '#94a3b8' : '#64748b', fontSize: 10 },
+      axisLine: { lineStyle: { color: dark ? '#334155' : '#e2e8f0' } }
+    },
+    yAxis: [
+      { type: 'value', name: '声量', axisLabel: { color: dark ? '#94a3b8' : '#64748b', fontSize: 10 }, splitLine: { lineStyle: { color: dark ? '#1e293b' : '#f8fafc' } } },
+      { type: 'value', name: 'NSR', min: 40, max: 100, axisLabel: { color: dark ? '#94a3b8' : '#64748b', fontSize: 10 }, splitLine: { show: false } }
+    ],
+    series: [
+      {
+        name: '小时声量',
+        type: 'line',
+        smooth: true,
+        data: globalState.trendVol,
+        lineStyle: { width: 2.5, color: '#0e5a52' },
+        areaStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(14, 90, 82, 0.35)' },
+            { offset: 1, color: 'rgba(14, 90, 82, 0.01)' }
+          ])
+        }
+      },
+      {
+        name: '健康度 NSR',
+        type: 'line',
+        yAxisIndex: 1,
+        smooth: true,
+        data: globalState.trendNsr,
+        lineStyle: { width: 2, color: '#4f46e5' }
+      }
+    ]
+  });
+}
+
+function renderChannelChart() {
+  const data = CHANNELS.map((ch, i) => ({ name: ch, value: globalState.channelsData[i] }));
+  chartChannel.setOption({
+    tooltip: { trigger: 'item', formatter: '{b}: {c}% 声量' },
+    series: [{
+      type: 'pie',
+      radius: ['35%', '72%'],
+      center: ['50%', '50%'],
+      roseType: 'radius',
+      itemStyle: { borderRadius: 5 },
+      label: { fontSize: 11, formatter: '{b}\n{c}%' },
+      data: data
+    }]
+  });
+}
+
+function renderSentimentChart() {
+  chartSentiment.setOption({
+    tooltip: { trigger: 'item', formatter: '{b}: {c}%' },
+    legend: { bottom: 0, left: 'center', textStyle: { fontSize: 11 } },
+    series: [{
+      type: 'pie',
+      radius: ['45%', '70%'],
+      center: ['50%', '44%'],
+      avoidLabelOverlap: false,
+      label: { show: true, formatter: '{b}\n{c}%', fontSize: 12 },
+      data: [
+        { value: globalState.posRate, name: '正面好评', itemStyle: { color: '#059669' } },
+        { value: globalState.neuRate, name: '中性客观', itemStyle: { color: '#64748b' } },
+        { value: globalState.negRate, name: '负面关注', itemStyle: { color: '#e11d48' } }
+      ]
+    }]
+  });
+}
+
+function getFilteredCompetitors() {
+  if (currentCompCamp === 'all') return COMPETITOR_MODELS;
+  return COMPETITOR_MODELS.filter(m => m.camp === 'self' || (m.camps && m.camps.includes(currentCompCamp)));
+}
+
+function setCompCamp(camp, btn) {
+  currentCompCamp = camp;
+  document.querySelectorAll('#campFilterBar .comp-pill').forEach(el => el.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderRadarChart();
+  renderCompeteBarChart();
+  renderCompMatrix();
+  const filteredOthers = getFilteredCompetitors().filter(m => m.camp !== 'self');
+  if (filteredOthers.length && !filteredOthers.some(m => m.id === currentPlaybookId)) {
+    currentPlaybookId = filteredOthers[0].id;
+  }
+  renderPlaybook(currentPlaybookId);
+}
+
+function renderRadarChart() {
+  const list = getFilteredCompetitors();
+  // 雷达图最多展示神行者8 + 3款当前阵营核心竞品，避免线条过密
+  const selfModel = COMPETITOR_MODELS[0];
+  const others = list.filter(m => m.camp !== 'self').slice(0, 3);
+  const picked = [selfModel, ...others];
+
+  const lbl = document.getElementById('radarCompareLabel');
+  if (lbl) lbl.textContent = picked.map(m => m.name).join(' · ');
+
+  chartRadar.setOption({
+    tooltip: {},
+    legend: { data: picked.map(m => m.name), bottom: 0, textStyle: { fontSize: 11 } },
+    radar: {
+      indicator: [
+        { name: '智能驾驶', max: 100 },
+        { name: '全地形机械', max: 100 },
+        { name: '座舱科技', max: 100 },
+        { name: '品牌溢价', max: 100 },
+        { name: '空间舒适', max: 100 },
+        { name: '质价比', max: 100 }
+      ],
+      radius: '64%'
+    },
+    series: [{
+      type: 'radar',
+      data: picked.map(m => ({
+        value: m.radar,
+        name: m.name,
+        itemStyle: { color: m.color },
+        lineStyle: { width: m.camp === 'self' ? 3 : 2 },
+        areaStyle: m.camp === 'self' ? { opacity: 0.16 } : { opacity: 0.04 }
+      }))
+    }]
+  }, true);
+}
+
+function renderCompeteBarChart() {
+  const list = getFilteredCompetitors();
+  const models = list.map(m => m.name);
+  const volData = list.map(m => ({
+    value: m.vol,
+    itemStyle: { color: m.camp === 'self' ? '#0e5a52' : '#4f46e5', borderRadius: [4, 4, 0, 0] }
+  }));
+  const nsrData = list.map(m => m.nsr);
+
+  chartCompeteBar.setOption({
+    tooltip: { trigger: 'axis' },
+    legend: { data: ['日均声量', '情感指数 NSR'], top: 0, textStyle: { fontSize: 11 } },
+    grid: { left: 48, right: 42, top: 34, bottom: 38 },
+    xAxis: { type: 'category', data: models, axisLabel: { fontSize: 10.5, interval: 0, rotate: models.length > 6 ? 18 : 0 } },
+    yAxis: [
+      { type: 'value', name: '条', axisLabel: { fontSize: 10 } },
+      { type: 'value', name: '分', min: 55, max: 90, axisLabel: { fontSize: 10 }, splitLine: { show: false } }
+    ],
+    series: [
+      { name: '日均声量', type: 'bar', data: volData, barWidth: models.length > 6 ? '42%' : '34%' },
+      { name: '情感指数 NSR', type: 'line', yAxisIndex: 1, data: nsrData, lineStyle: { width: 2.5, color: '#059669' }, itemStyle: { color: '#059669' }, symbol: 'circle', symbolSize: 7 }
+    ]
+  }, true);
+}
+
+function renderCompMatrix() {
+  const tbody = document.getElementById('compMatrixBody');
+  if (!tbody) return;
+  const list = getFilteredCompetitors();
+  tbody.innerHTML = list.map(m => {
+    const isSelf = m.camp === 'self';
+    const isActive = m.id === currentPlaybookId;
+    const tCls = m.threat === 'high' ? 'threat-high' : m.threat === 'med' ? 'threat-med' : 'threat-low';
+    const rowBg = isActive ? 'background:var(--pos-soft);' : '';
+    return `
+      <tr style="${rowBg}" onclick="${isSelf ? '' : `renderPlaybook('${m.id}')`}">
+        <td style="font-weight:700;color:${isSelf ? 'var(--brand-primary)' : 'var(--ink-primary)'}">${m.name}</td>
+        <td style="white-space:nowrap;">${m.price}</td>
+        <td style="font-variant-numeric:tabular-nums;">${m.vol.toLocaleString()}</td>
+        <td style="font-variant-numeric:tabular-nums;font-weight:600;">${m.nsr}</td>
+        <td><span class="threat-badge ${tCls}">${m.threatLabel}</span></td>
+        <td>${m.anchor}</td>
+      </tr>`;
+  }).join('');
+}
+
+function renderPlaybook(modelId) {
+  const others = COMPETITOR_MODELS.filter(m => m.camp !== 'self');
+  const target = others.find(m => m.id === modelId) || others[0];
+  currentPlaybookId = target.id;
+
+  const selEl = document.getElementById('playbookSelector');
+  if (selEl) {
+    selEl.innerHTML = others.map(m => `
+      <button class="comp-pill ${m.id === target.id ? 'active' : ''}" onclick="renderPlaybook('${m.id}')">${m.name}</button>
+    `).join('');
+  }
+  const badge = document.getElementById('playbookActiveBadge');
+  if (badge) badge.textContent = `当前对标：${target.name} (${target.price})`;
+
+  const box = document.getElementById('playbookContent');
+  if (box) {
+    box.innerHTML = `
+      <div style="font-size:12px;padding:8px 10px;border-radius:6px;background:var(--neg-soft);color:var(--ink-primary);margin-bottom:8px;">
+        <b>对方核心威胁与长板：</b>${target.strength}
+      </div>
+      <div class="playbook-grid">
+        <div class="playbook-card offense">
+          <h5>⚔️ 我方进攻建议（放大神行者8长板） <button class="ctrl-btn" style="padding:2px 7px;font-size:10px;" onclick="copyPlaybookText(this)">复制</button></h5>
+          <p>${target.offense}</p>
+        </div>
+        <div class="playbook-card defense">
+          <h5>🛡️ 我方防守建议（化解用户顾虑） <button class="ctrl-btn" style="padding:2px 7px;font-size:10px;" onclick="copyPlaybookText(this)">复制</button></h5>
+          <p>${target.defense}</p>
+        </div>
+        <div class="playbook-card promo">
+          <h5>🎯 终端权益与营销截流动作</h5>
+          <p>${target.promo}</p>
+        </div>
+      </div>`;
+  }
+  renderCompMatrix();
+}
+
+function copyPlaybookText(btn) {
+  const txt = btn.closest('.playbook-card').querySelector('p').innerText;
+  navigator.clipboard ? navigator.clipboard.writeText(txt) : alert('已复制攻防话术');
+  btn.textContent = '已复制';
+  setTimeout(() => { btn.textContent = '复制'; }, 1500);
+}
+
+function renderCompWatchFeed() {
+  const el = document.getElementById('compWatchFeed');
+  if (!el) return;
+  el.innerHTML = COMP_WATCH_FEED.map(item => `
+    <div class="feed-item ${item.threat === 'high' ? 'neg' : ''}">
+      <div class="feed-meta">
+        <span>${item.time} · <b>${item.model}</b></span>
+        <span class="threat-badge ${item.threat === 'high' ? 'threat-high' : 'threat-med'}">${item.tag}</span>
+      </div>
+      <div class="feed-title">${item.title}</div>
+    </div>
+  `).join('');
+}
+
+function renderRegionChart() {
+  const d = globalState.regionData;
+  chartRegion.setOption({
+    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    grid: { left: 50, right: 35, top: 15, bottom: 20 },
+    xAxis: { type: 'value', axisLabel: { fontSize: 10 } },
+    yAxis: { type: 'category', data: d.map(x => x.name).reverse(), axisLabel: { fontSize: 11 } },
+    series: [{
+      type: 'bar',
+      data: d.map(x => x.value).reverse(),
+      barWidth: '55%',
+      itemStyle: { color: '#127267', borderRadius: [0, 4, 4, 0] }
+    }]
+  });
+}
+
+function renderMilestonesChart() {
+  const dates = ['03/31', '08月中', '09/03', '09/19', '10月底', '11月中', '12月上'];
+  const labels = ['上海首秀', '大六座预售', '全球上市', '首批交付', '大五座交付', '广州车展', '轩辕奖年度车'];
+  const vols = [4200, 7800, 15600, 8900, 7200, 8100, 11400];
+
+  chartMilestones.setOption({
+    tooltip: {
+      trigger: 'axis',
+      formatter: (params) => {
+        const idx = params[0].dataIndex;
+        return `<b>${dates[idx]} ${labels[idx]}</b><br>全网爆发声量：${params[0].data} 条`;
+      }
+    },
+    grid: { left: 45, right: 30, top: 30, bottom: 25 },
+    xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 11 } },
+    yAxis: { type: 'value', name: '声量爆发指数', axisLabel: { fontSize: 10 } },
+    series: [{
+      type: 'line',
+      smooth: true,
+      data: vols,
+      lineStyle: { width: 3, color: '#0e5a52' },
+      symbol: 'circle',
+      symbolSize: 8,
+      areaStyle: {
+        color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+          { offset: 0, color: 'rgba(14, 90, 82, 0.4)' },
+          { offset: 1, color: 'rgba(14, 90, 82, 0.02)' }
+        ])
+      }
+    }]
+  });
+}
+
+/* ================= 3. DOM 动态组件渲染 ================= */
+// 渲染总览词云
+function renderTagCloud() {
+  const el = document.getElementById('overviewTagCloud');
+  el.innerHTML = HOT_WORDS.map(hw => `
+    <span class="topic-tag" onclick="filterByTag('${hw.w}')">
+      ${hw.w} <span class="cnt">${hw.v}</span>
+    </span>
+  `).join('');
+}
+
+// 渲染总览实时流
+function renderOverviewFeed() {
+  const el = document.getElementById('overviewFeedList');
+  el.innerHTML = globalState.feedList.slice(0, 8).map(item => `
+    <div class="feed-item ${item.senti}" onclick="openDrawer(${item.id})">
+      <div class="feed-meta">
+        <span>${item.time} · ${item.channel}</span>
+        <span class="feed-badge ${item.senti}">${item.senti === 'pos' ? '正面' : item.senti === 'neg' ? '负面' : '中性'}</span>
+      </div>
+      <div class="feed-title">${item.title}</div>
+    </div>
+  `).join('');
+  document.getElementById('feedCountBadge').textContent = `最新 ${Math.min(8, globalState.feedList.length)} 条`;
+}
+
+// 渲染议题簇
+function renderTopicClusters() {
+  const el = document.getElementById('topicClusterContainer');
+  el.innerHTML = TOPIC_CLUSTERS.map(tc => `
+    <div class="topic-cluster-item">
+      <div class="tc-head">
+        <span>${tc.name}</span>
+        <span style="font-size:12px;color:var(--brand-primary);">${tc.growth} 增速</span>
+      </div>
+      <div class="tc-bar-wrap">
+        <div class="tc-segment" style="width:${tc.pos}%;background:var(--pos-color);" title="正面 ${tc.pos}%"></div>
+        <div class="tc-segment" style="width:${tc.neu}%;background:var(--neu-color);" title="中性 ${tc.neu}%"></div>
+        <div class="tc-segment" style="width:${tc.neg}%;background:var(--neg-color);" title="负面 ${tc.neg}%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-muted);margin-top:4px;">
+        <span>声量: ${tc.total.toLocaleString()} 条</span>
+        <span>正/中/负: ${tc.pos}% / ${tc.neu}% / ${tc.neg}%</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// 渲染信源监控列表
+function renderSourcesMonitor() {
+  const el = document.getElementById('sourcesMonitorContainer');
+  el.innerHTML = CHANNELS.map((ch, idx) => `
+    <div class="source-card">
+      <div>
+        <span class="status-dot active"></span>
+        <b>${ch}</b>
+      </div>
+      <div style="font-size:11px;color:var(--ink-secondary)">
+        爬虫延迟: <span style="color:var(--pos-color);font-weight:600">${120 + idx * 30}ms</span> ｜ 心跳成功率: 99.8%
+      </div>
+    </div>
+  `).join('');
+}
+
+// 渲染工作台表格
+function renderFeedTable(items) {
+  const tbody = document.getElementById('feedTableBody');
+  tbody.innerHTML = items.map(item => `
+    <tr onclick="openDrawer(${item.id})">
+      <td>${item.time}</td>
+      <td>${item.channel}</td>
+      <td><span class="feed-badge ${item.senti}">${item.senti === 'pos' ? '正面' : item.senti === 'neg' ? '负面' : '中性'}</span></td>
+      <td>${item.topic}</td>
+      <td style="font-weight:600;">${item.title}</td>
+      <td>${item.reads}</td>
+      <td><button class="ctrl-btn" style="padding:2px 8px;font-size:11px;">查看</button></td>
+    </tr>
+  `).join('');
+  document.getElementById('filterCountDisplay').textContent = `匹配到 ${items.length} 条`;
+}
+
+/* ================= 4. 交互与筛选工作台 ================= */
+function switchTab(viewId) {
+  document.querySelectorAll('.nav-tab').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-view') === viewId);
+  });
+  document.querySelectorAll('.view-container').forEach(c => {
+    c.classList.toggle('active', c.id === viewId);
+  });
+
+  // 避免隐藏容器导致的 ECharts 宽高为 0 问题
+  setTimeout(() => {
+    if (viewId === 'view-overview') {
+      chartTrend && chartTrend.resize();
+      chartChannel && chartChannel.resize();
+      chartSentiment && chartSentiment.resize();
+    } else if (viewId === 'view-topics') {
+      chartMilestones && chartMilestones.resize();
+    } else if (viewId === 'view-compete') {
+      chartRadar && chartRadar.resize();
+      chartCompeteBar && chartCompeteBar.resize();
+      chartRegion && chartRegion.resize();
+    } else if (viewId === 'view-koubei') {
+      chartKoubeiDim && chartKoubeiDim.resize();
+    }
+  }, 50);
+}
+
+function applyFeedFilters() {
+  const keyword = document.getElementById('feedSearchInput').value.trim().toLowerCase();
+  const senti = document.getElementById('filterSentiment').value;
+  const channel = document.getElementById('filterChannel').value;
+  const topic = document.getElementById('filterTopic').value;
+
+  const filtered = globalState.feedList.filter(item => {
+    if (senti !== 'all' && item.senti !== senti) return false;
+    if (channel !== 'all' && item.channel !== channel) return false;
+    if (topic !== 'all' && item.topic !== topic) return false;
+    if (keyword && !item.title.toLowerCase().includes(keyword) && !item.author.toLowerCase().includes(keyword)) return false;
+    return true;
+  });
+
+  renderFeedTable(filtered);
+}
+
+function resetFeedFilters() {
+  document.getElementById('feedSearchInput').value = '';
+  document.getElementById('filterSentiment').value = 'all';
+  document.getElementById('filterChannel').value = 'all';
+  document.getElementById('filterTopic').value = 'all';
+  renderFeedTable(globalState.feedList);
+}
+
+function filterByTag(tagName) {
+  switchTab('view-feed');
+  document.getElementById('feedSearchInput').value = tagName;
+  applyFeedFilters();
+}
+
+/* ================= 5. 详情抽屉 Drawer 控制 ================= */
+function openDrawer(id) {
+  const item = globalState.feedList.find(x => x.id === id);
+  if (!item) return;
+
+  document.getElementById('drawerBadge').className = `feed-badge ${item.senti}`;
+  document.getElementById('drawerBadge').textContent = item.senti === 'pos' ? '正面好评' : item.senti === 'neg' ? '负面预警' : '中性资讯';
+  document.getElementById('drawerTime').textContent = `2026-12-14 ${item.time}`;
+  document.getElementById('drawerTitle').textContent = item.title;
+  document.getElementById('drawerPlatform').textContent = item.channel;
+  document.getElementById('drawerAuthor').textContent = item.author;
+  document.getElementById('drawerReads').textContent = item.reads;
+  document.getElementById('drawerEngage').textContent = item.engage;
+  document.getElementById('drawerReason').textContent = item.reason;
+  document.getElementById('drawerAction').textContent = item.action;
+
+  document.getElementById('drawerMask').classList.add('open');
+  document.getElementById('detailDrawer').classList.add('open');
+}
+
+function closeDrawer() {
+  document.getElementById('drawerMask').classList.remove('open');
+  document.getElementById('detailDrawer').classList.remove('open');
+}
+
+function copyText(btn) {
+  const txt = btn.parentElement.innerText.replace('复制', '').trim();
+  navigator.clipboard ? navigator.clipboard.writeText(txt) : alert('已复制口径文本');
+  btn.textContent = '已复制!';
+  setTimeout(() => { btn.textContent = '复制'; }, 1500);
+}
+
+function copyDrawerAction() {
+  const txt = document.getElementById('drawerAction').innerText;
+  navigator.clipboard ? navigator.clipboard.writeText(txt) : alert('已复制对策建议');
+  alert('已复制策略建议至剪贴板');
+}
+
+/* ================= 6. 控制栏功能 ================= */
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  document.getElementById('themeToggleBtn').textContent = next === 'dark' ? '☀️ 浅色' : '🌙 深色';
+  setTimeout(() => {
+    [chartTrend, chartChannel, chartSentiment, chartRadar, chartCompeteBar, chartRegion, chartMilestones].forEach(c => c && c.resize());
+  }, 100);
+}
+
+function togglePause() {
+  globalState.isPaused = !globalState.isPaused;
+  const pill = document.getElementById('livePill');
+  const txt = document.getElementById('liveText');
+  const btn = document.getElementById('pauseBtn');
+
+  if (globalState.isPaused) {
+    pill.className = 'status-pill paused';
+    txt.textContent = 'PAUSED 已暂停';
+    btn.textContent = '▶ 继续';
+  } else {
+    pill.className = globalState.isSpike ? 'status-pill spike' : 'status-pill';
+    txt.textContent = globalState.isSpike ? 'SPIKE 负面激增' : 'LIVE 实时监测';
+    btn.textContent = '⏸ 暂停';
+  }
+}
+
+function onRateChange() {
+  globalState.rate = parseInt(document.getElementById('rateSelect').value, 10);
+  restartTimer();
+}
+
+function onScopeChange() {
+  globalState.scope = document.getElementById('scopeSelect').value;
+  // 平滑模拟数据重算
+  if (globalState.scope === 'brand') {
+    document.getElementById('kpiTotalVol').textContent = (globalState.totalVol * 1.5).toLocaleString();
+    document.getElementById('kpiProdVol').textContent = (globalState.prodVol).toLocaleString();
+  } else {
+    document.getElementById('kpiTotalVol').textContent = globalState.totalVol.toLocaleString();
+    document.getElementById('kpiProdVol').textContent = globalState.prodVol.toLocaleString();
+  }
+}
+
+function onTimeWindowChange() {
+  globalState.timeWindow = document.getElementById('timeWindowSelect').value;
+  // 仅作平滑缩放提示
+}
+
+function exportBrief() {
+  const now = new Date();
+  const dateStr = now.toISOString().slice(0, 10);
+  const timeStr = now.toTimeString().slice(0, 8);
+  const snapEl = document.getElementById('snapshotBadge');
+  const snapLabel = snapEl ? snapEl.textContent : '基线快照';
+  const prodShare = ((globalState.prodVol / Math.max(1, globalState.totalVol)) * 100).toFixed(1);
+  const riskStatus = globalState.negRate >= 22 ? '高风险（红色预警）' : globalState.negRate >= 18 ? '中风险（橙色关注）' : '安全可控（绿区）';
+
+  const posFeeds = globalState.feedList.filter(x => x.senti === 'pos').slice(0, 5);
+  const negFeeds = globalState.feedList.filter(x => x.senti === 'neg').slice(0, 5);
+  const neuFeeds = globalState.feedList.filter(x => x.senti === 'neu').slice(0, 3);
+  const kbSelf = KOUBEI_DATA.freelander8;
+
+  const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+  const briefHtml = `<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>FREELANDER 神行者8 舆情态势简报 (${dateStr})</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:#f1f5f9;color:#0f172a;padding:28px 16px 48px;line-height:1.65}
+  .toolbar{max-width:880px;margin:0 auto 14px;display:flex;justify-content:flex-end;gap:10px}
+  .btn{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:600;cursor:pointer}
+  .btn.primary{background:#0e5a52;color:#fff;border-color:#0e5a52}
+  .paper{max-width:880px;margin:0 auto;background:#fff;border-radius:14px;padding:36px 42px;box-shadow:0 6px 24px rgba(15,23,42,.08);border-top:6px solid #0e5a52}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #e2e8f0;padding-bottom:16px;margin-bottom:22px;flex-wrap:wrap;gap:12px}
+  .head h1{font-size:22px;color:#0f172a;letter-spacing:.3px}
+  .head .sub{font-size:12.5px;color:#64748b;margin-top:4px}
+  .meta-right{text-align:right;font-size:12px;color:#475569}
+  .exec-box{background:#f0fdf4;border-left:4px solid #0e5a52;padding:14px 18px;border-radius:8px;margin-bottom:22px;font-size:13.5px}
+  .exec-box.warn{background:#fff1f2;border-left-color:#e11d48}
+  h2{font-size:16px;color:#0e5a52;margin:22px 0 10px;padding-left:10px;border-left:4px solid #0e5a52}
+  .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:18px}
+  .kpi{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px 14px}
+  .kpi .lbl{font-size:11.5px;color:#64748b}
+  .kpi .num{font-size:21px;font-weight:800;margin-top:3px;color:#0f172a}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;margin-bottom:16px}
+  th,td{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}
+  th{background:#f8fafc;color:#475569;font-weight:700}
+  .tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;font-weight:700}
+  .tag.pos{background:#dcfce7;color:#15803d}
+  .tag.neg{background:#ffe4e6;color:#be123c}
+  .tag.neu{background:#f1f5f9;color:#475569}
+  ul.clean{padding-left:18px;font-size:13px;color:#334155}
+  ul.clean li{margin-bottom:7px}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:12px 14px;font-size:12.5px}
+  .foot{margin-top:26px;padding-top:12px;border-top:1px dashed #cbd5e1;font-size:11.5px;color:#94a3b8;text-align:center}
+  @media print{.toolbar{display:none}body{background:#fff;padding:0}.paper{box-shadow:none;padding:18px}}
+  @media(max-width:700px){.kpi-row,.two-col{grid-template-columns:1fr}.paper{padding:20px}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button class="btn" onclick="copyPlainBrief()">📋 复制文字版（发微信/飞书群）</button>
+  <button class="btn primary" onclick="window.print()">🖨️ 打印 / 另存为 PDF</button>
+</div>
+<div class="paper" id="briefPaper">
+  <div class="head">
+    <div>
+      <h1>FREELANDER 神行者8 · 品牌与产品舆情每日简报</h1>
+      <div class="sub">奇瑞 &amp; 捷豹路虎「合资3.0」旗舰 ｜ 覆盖 8 大主流平台 + 懂车帝/汽车之家口碑 + 8 大核心竞品</div>
+    </div>
+    <div class="meta-right">
+      <div>报告日期：<b>${dateStr}</b> ${timeStr}</div>
+      <div>数据口径：${esc(snapLabel)}</div>
+    </div>
+  </div>
+
+  <div class="exec-box ${globalState.negRate >= 18 ? 'warn' : ''}">
+    <b>【今日核心研判】</b>
+    当前全网总声量 <b>${globalState.totalVol.toLocaleString()}</b> 条（其中神行者8 车型专项声量 <b>${globalState.prodVol.toLocaleString()}</b> 条，占比 ${prodShare}%）；
+    正面情感 <b>${globalState.posRate.toFixed(1)}%</b>，中性 <b>${globalState.neuRate.toFixed(1)}%</b>，负面 <b>${globalState.negRate.toFixed(1)}%</b>；
+    品牌健康度 NSR 为 <b>${globalState.nsrIdx.toFixed(1)}/100</b>，风险状态判定为 <b>${riskStatus}</b>。
+    舆论主基调围绕“第十四届轩辕奖年度汽车背书、华为乾崑 ADS 5 与 46.3 英寸 8K 远端屏”形成强正向资产；负面讨论主要集中于“车重近 3 吨亏电油耗、独立新标认知落差、权益价保值率顾虑”三类议题。
+  </div>
+
+  <h2>一、核心态势指标一览</h2>
+  <div class="kpi-row">
+    <div class="kpi"><div class="lbl">全网总声量</div><div class="num">${globalState.totalVol.toLocaleString()} 条</div></div>
+    <div class="kpi"><div class="lbl">正面情感占比</div><div class="num" style="color:#059669">${globalState.posRate.toFixed(1)}%</div></div>
+    <div class="kpi"><div class="lbl">负面情感占比</div><div class="num" style="color:#e11d48">${globalState.negRate.toFixed(1)}%</div></div>
+    <div class="kpi"><div class="lbl">健康度 NSR / 交付基准</div><div class="num" style="color:#0e5a52">${globalState.nsrIdx.toFixed(1)} <span style="font-size:12px;color:#64748b;font-weight:500">/ 1,680台</span></div></div>
+  </div>
+
+  <h2>二、今日重点舆情动态摘录</h2>
+  <div class="two-col">
+    <div class="box">
+      <div style="font-weight:700;color:#059669;margin-bottom:8px;">▲ 正向高赞与权威背书</div>
+      <ul class="clean">
+        ${posFeeds.map(f => `<li><span class="tag pos">${esc(f.channel)}</span> ${esc(f.title)}</li>`).join('')}
+      </ul>
+    </div>
+    <div class="box">
+      <div style="font-weight:700;color:#e11d48;margin-bottom:8px;">▼ 负面争议与风险预警</div>
+      <ul class="clean">
+        ${(negFeeds.length ? negFeeds : neuFeeds).map(f => `<li><span class="tag ${f.senti}">${esc(f.channel)}</span> ${esc(f.title)}<br><span style="color:#64748b;font-size:11.5px;">应对建议：${esc(f.action)}</span></li>`).join('')}
+      </ul>
+    </div>
+  </div>
+
+  <h2>三、核心议题簇声量与情感分布</h2>
+  <table>
+    <thead><tr><th>议题簇</th><th>声量</th><th>正 / 中 / 负占比</th><th>近期增速</th></tr></thead>
+    <tbody>
+      ${TOPIC_CLUSTERS.map(tc => `<tr><td><b>${esc(tc.name)}</b></td><td>${tc.total.toLocaleString()}</td><td>${tc.pos}% / ${tc.neu}% / ${tc.neg}%</td><td>${esc(tc.growth)}</td></tr>`).join('')}
+    </tbody>
+  </table>
+
+  <h2>四、懂车帝 / 汽车之家 车主口碑摘要（神行者8）</h2>
+  <div class="box" style="margin-bottom:16px;">
+    <div style="margin-bottom:6px;"><b>双平台综合评分：</b> 懂车帝 <b>${kbSelf.dcdScore}/5.0</b>（${kbSelf.dcdCount} 条认证口碑） ｜ 汽车之家 <b>${kbSelf.ahScore}/5.0</b>（${kbSelf.ahCount} 条车主口碑）</div>
+    <div style="margin-bottom:4px;"><b style="color:#059669;">【高频最满意】</b> ${kbSelf.goodTags.join('、')}</div>
+    <div><b style="color:#e11d48;">【高频最不满意】</b> ${kbSelf.badTags.join('、')}</div>
+  </div>
+
+  <h2>五、8 大竞品实时监测与今日攻防重点</h2>
+  <table>
+    <thead><tr><th>车型</th><th>价格带</th><th>实时声量</th><th>NSR</th><th>威胁等级</th><th>核心攻防要点</th></tr></thead>
+    <tbody>
+      ${COMPETITOR_MODELS.map(m => `<tr><td><b>${esc(m.name)}</b></td><td>${esc(m.price)}</td><td>${m.vol.toLocaleString()}</td><td>${m.nsr}</td><td>${esc(m.threatLabel)}</td><td>${esc(m.offense || m.anchor)}</td></tr>`).join('')}
+    </tbody>
+  </table>
+
+  <h2>六、今日公关与终端动作建议（Action Items）</h2>
+  <ul class="clean">
+    <li><b>正面扩散</b>：围绕“第十四届轩辕奖中国年度汽车”及华为乾崑 ADS 5 实测切片，联动汽车之家/懂车帝/抖音矩阵号持续放大专业背书。</li>
+    <li><b>口碑防守</b>：针对“近 3 吨车重亏电油耗”知乎/论坛讨论，发布 800V 高压增程与 60.3kWh 纯电 310km 通勤实测长图文对冲。</li>
+    <li><b>竞品截流</b>：重点盯防<b>方程豹 豹8</b>（主打 28.99 万起近 9 万价差 + 310km 纯电续航 + 46.3 寸 8K 屏）与<b>问界M8 / 理想L8</b>（主打路虎全地形三把锁 + 后轮转向全场景能力）。</li>
+  </ul>
+
+  <div class="foot">FREELANDER 神行者8 舆情态势中枢 v2.0 自动生成 ｜ 可直接浏览器阅读或点击右上角“打印 / 另存为 PDF”分发汇报</div>
+</div>
+<script>
+function copyPlainBrief(){
+  const txt = document.getElementById('briefPaper').innerText;
+  navigator.clipboard ? navigator.clipboard.writeText(txt).then(()=>alert('已复制纯文本简报，可直接粘贴到微信/飞书群！')) : alert('请手动全选复制');
+}
+<\/script>
+</body>
+</html>`;
+
+  const blob = new Blob([briefHtml], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `神行者8_舆情态势简报_${dateStr}.html`;
+  a.click();
+  showToast(`📥 已导出可阅读简报：神行者8_舆情态势简报_${dateStr}.html`);
+}
+
+/* ================= 7. 危机突增模拟器 ================= */
+function simulateSpike() {
+  globalState.isSpike = true;
+  globalState.negRate = 24.6;
+  globalState.posRate = 54.0;
+  globalState.neuRate = 21.4;
+  globalState.nsrIdx = 56.2;
+
+  document.getElementById('livePill').className = 'status-pill spike';
+  document.getElementById('liveText').textContent = 'SPIKE 负面激增中';
+  document.getElementById('alertBanner').style.display = 'flex';
+  document.getElementById('kpiNegRate').textContent = '24.6';
+  document.getElementById('kpiNegRateWrap').style.color = 'var(--neg-color)';
+  document.getElementById('kpiNegDelta').className = 'trend-down';
+  document.getElementById('kpiNegDelta').textContent = '▲ 突破红色危机线 22%';
+  document.getElementById('kpiNsrIdx').textContent = '56.2';
+
+  // 注入一条突增负面流
+  const spikeItem = {
+    id: Date.now(),
+    time: new Date().toTimeString().slice(0, 5),
+    channel: '微博',
+    author: '汽车观察员老刘',
+    senti: 'neg',
+    topic: '价格与权益',
+    title: '【突发舆情】部分社区集中讨论新车权益调整与二手保值预警，声量环比激增 140%',
+    reads: '21.5万',
+    engage: '4,520',
+    reason: '短时间多账号高频发酵价格权益与保值话题，触发系统红色突增阈值。',
+    action: '启动预警一级响应，向公关危机应急群推送统一回应口径与事实梳理。'
+  };
+  globalState.feedList.unshift(spikeItem);
+  renderOverviewFeed();
+  applyFeedFilters();
+  renderSentimentChart();
+}
+
+function recoverBaseline() {
+  globalState.isSpike = false;
+  globalState.negRate = 14.8;
+  globalState.posRate = 64.2;
+  globalState.neuRate = 21.0;
+  globalState.nsrIdx = 72.4;
+
+  document.getElementById('livePill').className = 'status-pill';
+  document.getElementById('liveText').textContent = 'LIVE 实时监测';
+  document.getElementById('alertBanner').style.display = 'none';
+  document.getElementById('kpiNegRate').textContent = '14.8';
+  document.getElementById('kpiNegRateWrap').style.color = 'var(--neg-color)';
+  document.getElementById('kpiNegDelta').className = 'trend-up';
+  document.getElementById('kpiNegDelta').textContent = '处于安全区间';
+  document.getElementById('kpiNsrIdx').textContent = '72.4';
+  renderSentimentChart();
+}
+
+function triggerJsonImport() {
+  alert('已开启数据接收端口。可通过 POST 请求发送 JSON 格式事件到本地中枢。');
+}
+
+function resetDemoData() {
+  recoverBaseline();
+  alert('已重置演进数据基线！');
+}
+
+/* ================= 8. 平滑演进 Engine (tick) ================= */
+function tick() {
+  if (globalState.isPaused) return;
+
+  // 1. 声量平滑累加
+  globalState.totalVol += Math.floor(Math.random() * 8 + 3);
+  globalState.prodVol += Math.floor(Math.random() * 6 + 2);
+  document.getElementById('kpiTotalVol').textContent = globalState.totalVol.toLocaleString();
+  document.getElementById('kpiProdVol').textContent = globalState.prodVol.toLocaleString();
+
+  // 2. 情感指标极微弱波动
+  if (!globalState.isSpike) {
+    const delta = (Math.random() - 0.5) * 0.2;
+    globalState.posRate = +(globalState.posRate + delta).toFixed(1);
+    globalState.negRate = +(globalState.negRate - delta * 0.5).toFixed(1);
+    globalState.neuRate = +(100 - globalState.posRate - globalState.negRate).toFixed(1);
+    document.getElementById('kpiPosRate').textContent = globalState.posRate.toFixed(1);
+    document.getElementById('kpiNegRate').textContent = globalState.negRate.toFixed(1);
+  }
+
+  // 3. 趋势图滚动更新最后一个点
+  const lastIdx = globalState.trendVol.length - 1;
+  globalState.trendVol[lastIdx] += Math.floor(Math.random() * 4);
+  chartTrend && chartTrend.setOption({
+    series: [
+      { name: '小时声量', data: globalState.trendVol },
+      { name: '健康度 NSR', data: globalState.trendNsr }
+    ]
+  });
+
+  // 4. 定时推入随机仿真消息
+  if (Math.random() > 0.6) {
+    const randomFeedTemplate = FEED_ITEMS[Math.floor(Math.random() * FEED_ITEMS.length)];
+    const newItem = {
+      ...randomFeedTemplate,
+      id: Date.now(),
+      time: new Date().toTimeString().slice(0, 5),
+      reads: (Math.random() * 10 + 2).toFixed(1) + '万',
+      engage: Math.floor(Math.random() * 3000 + 500).toLocaleString()
+    };
+    globalState.feedList.unshift(newItem);
+    if (globalState.feedList.length > 50) globalState.feedList.pop();
+    renderOverviewFeed();
+  }
+  // 5. 同步微调竞品声量与 NSR（实时监测演进）
+  COMPETITOR_MODELS.forEach(m => {
+    if (m.camp === 'self') {
+      m.vol = globalState.prodVol;
+      m.nsr = globalState.nsrIdx;
+    } else {
+      m.vol = Math.max(2000, m.vol + Math.floor(Math.random() * 14 - 4));
+      m.nsr = +Math.max(60, Math.min(88, m.nsr + (Math.random() - 0.5) * 0.2)).toFixed(1);
+    }
+  });
+  if (document.getElementById('view-compete').classList.contains('active')) {
+    renderCompeteBarChart();
+    renderCompMatrix();
+  }
+}
+
+function restartTimer() {
+  if (globalState.timer) clearInterval(globalState.timer);
+  globalState.timer = setInterval(tick, globalState.rate);
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 3600);
+}
+
+function ingestLiveData(snap) {
+  if (!snap || typeof snap !== 'object') return;
+  if (snap.kpis) {
+    globalState.totalVol = snap.kpis.totalVol || globalState.totalVol;
+    globalState.prodVol = snap.kpis.prodVol || globalState.prodVol;
+    globalState.posRate = snap.kpis.posRate ?? globalState.posRate;
+    globalState.negRate = snap.kpis.negRate ?? globalState.negRate;
+    globalState.neuRate = snap.kpis.neuRate ?? globalState.neuRate;
+    globalState.nsrIdx = snap.kpis.nsrIdx ?? globalState.nsrIdx;
+
+    document.getElementById('kpiTotalVol').textContent = globalState.totalVol.toLocaleString();
+    document.getElementById('kpiProdVol').textContent = globalState.prodVol.toLocaleString();
+    document.getElementById('kpiPosRate').textContent = globalState.posRate.toFixed(1);
+    document.getElementById('kpiNegRate').textContent = globalState.negRate.toFixed(1);
+    document.getElementById('kpiNsrIdx').textContent = globalState.nsrIdx.toFixed(1);
+    renderSentimentChart && chartSentiment && renderSentimentChart();
+  }
+
+  if (Array.isArray(snap.feedItems) && snap.feedItems.length) {
+    // 合并最新抓取的真实新闻条目到顶部（去重）
+    const existingTitles = new Set(globalState.feedList.map(x => x.title));
+    const fresh = snap.feedItems.filter(x => !existingTitles.has(x.title));
+    globalState.feedList = [...fresh, ...globalState.feedList].slice(0, 60);
+    renderOverviewFeed();
+    applyFeedFilters();
+  }
+
+  if (Array.isArray(snap.compWatchFeed) && snap.compWatchFeed.length) {
+    const existingComp = new Set(COMP_WATCH_FEED.map(x => x.title));
+    snap.compWatchFeed.forEach(item => {
+      if (!existingComp.has(item.title)) {
+        COMP_WATCH_FEED.unshift(item);
+      }
+    });
+    if (COMP_WATCH_FEED.length > 15) COMP_WATCH_FEED.length = 15;
+    renderCompWatchFeed();
+  }
+
+  const badge = document.getElementById('snapshotBadge');
+  if (badge && snap.updatedAt) {
+    const modeTxt = snap.sourceMode === 'live_rss' ? '真实快照' : '基线快照';
+    badge.textContent = `${modeTxt}：${snap.updatedAt.slice(5, 16)}`;
+    badge.style.color = snap.sourceMode === 'live_rss' ? 'var(--pos-color)' : 'var(--ink-muted)';
+  }
+}
+
+async function oneClickRefresh() {
+  const btn = document.getElementById('refreshBtn');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = '⏳ 更新中...';
+  }
+  const apiBase = location.protocol.startsWith('http') ? '' : 'http://127.0.0.1:8788';
+  try {
+    const resp = await fetch(`${apiBase}/api/refresh`, { method: 'POST' });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const snap = await resp.json();
+    ingestLiveData(snap);
+    showToast(`✅ 已实时更新：抓取 ${snap.fetchedCount || 0} 条最新公开资讯 (${snap.updatedAt.slice(11)})`);
+  } catch (err) {
+    // 若本地采集服务未启动，则尝试热重载同目录 live_data.js
+    const s = document.createElement('script');
+    s.src = './live_data.js?t=' + Date.now();
+    s.onload = () => {
+      if (window.__FREELANDER_LIVE_SNAPSHOT__) {
+        ingestLiveData(window.__FREELANDER_LIVE_SNAPSHOT__);
+        showToast('🔄 已重载本地最新快照（如需实时联网抓取，请双击「双击启动_一键实时版.command」）');
+      }
+    };
+    s.onerror = () => showToast('⚠️ 未检测到本地刷新服务，请双击「双击启动_一键实时版.command」开启一键实时抓取');
+    document.head.appendChild(s);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = '🔄 一键更新';
+    }
+  }
+}
+
+/* ================= 8.5 懂车帝/汽车之家 口碑数据与词云渲染 ================= */
+const KOUBEI_DATA = {
+  freelander8: {
+    name: '神行者8',
+    dcdScore: 4.58, dcdCount: 642,
+    ahScore: 4.62, ahCount: 518,
+    dims: [4.7, 4.6, 4.7, 4.8, 4.5, 4.8, 4.3],
+    wordCloud: [
+      { w: '华为ADS 5稳', cnt: 412, type: 'good' },
+      { w: '46.3寸8K屏', cnt: 368, type: 'good' },
+      { w: '三把锁脱困强', cnt: 329, type: 'good' },
+      { w: '后轮转向灵活', cnt: 284, type: 'good' },
+      { w: '310km纯电真香', cnt: 256, type: 'good' },
+      { w: '双腔空悬舒适', cnt: 218, type: 'good' },
+      { w: '车重亏电油耗高', cnt: 164, type: 'bad' },
+      { w: '新标认知度低', cnt: 142, type: 'bad' },
+      { w: '权益变化落差', cnt: 118, type: 'bad' },
+      { w: '售后网点待加密', cnt: 89, type: 'bad' }
+    ],
+    goodTags: ['华为ADS 5智驾 (412)', '46.3英寸8K远端屏 (368)', '三把锁+双腔空悬 (329)', '±10°后轮转向好开 (284)', '310km纯电通勤 (256)'],
+    badTags: ['近3吨亏电油耗偏高 (164)', '挂FREELANDER标认知低 (142)', '限时权益波动吐槽 (118)', '独立售后网点较少 (89)']
+  },
+  bao8: {
+    name: '方程豹 豹8',
+    dcdScore: 4.64, dcdCount: 1280,
+    ahScore: 4.60, ahCount: 940,
+    dims: [4.7, 4.4, 4.6, 4.7, 4.7, 4.8, 4.1],
+    wordCloud: [
+      { w: 'DMO动力猛', cnt: 620, type: 'good' },
+      { w: '云辇-P滤震好', cnt: 510, type: 'good' },
+      { w: '华为智驾加持', cnt: 485, type: 'good' },
+      { w: '硬派外观霸气', cnt: 440, type: 'good' },
+      { w: '价格偏贵', cnt: 260, type: 'bad' },
+      { w: '纯电续航偏短', cnt: 215, type: 'bad' },
+      { w: '高速风噪明显', cnt: 178, type: 'bad' },
+      { w: '第三排空间一般', cnt: 145, type: 'bad' }
+    ],
+    goodTags: ['比亚迪DMO强动力 (620)', '云辇-P底盘升降 (510)', '华为乾崑ADS智驾 (485)', '硬派方盒子气场 (440)'],
+    badTags: ['落地超40万门槛高 (260)', '纯电续航偏短 (215)', '高速风噪偏大 (178)', '三排空间局促 (145)']
+  },
+  wenjie_m8: {
+    name: '问界M8',
+    dcdScore: 4.72, dcdCount: 1890,
+    ahScore: 4.69, ahCount: 1420,
+    dims: [4.6, 4.7, 4.8, 4.9, 4.6, 4.3, 4.2],
+    wordCloud: [
+      { w: '鸿蒙座舱丝滑', cnt: 890, type: 'good' },
+      { w: '华为ADS智驾强', cnt: 840, type: 'good' },
+      { w: '二排零重力舒服', cnt: 610, type: 'good' },
+      { w: '门店服务好', cnt: 420, type: 'good' },
+      { w: '等车周期长', cnt: 310, type: 'bad' },
+      { w: '无硬派越野能力', cnt: 195, type: 'bad' },
+      { w: '选装价格高', cnt: 180, type: 'bad' }
+    ],
+    goodTags: ['鸿蒙座舱无缝流转 (890)', '华为高阶智驾标杆 (840)', '空间大且舒适 (610)'],
+    badTags: ['热门配置等车久 (310)', '仅限城市/轻度铺装 (195)', '选装后落地偏贵 (180)']
+  },
+  lixiang_l8: {
+    name: '理想L8',
+    dcdScore: 4.66, dcdCount: 2450,
+    ahScore: 4.65, ahCount: 1980,
+    dims: [4.6, 4.7, 4.9, 4.6, 4.5, 4.2, 4.3],
+    wordCloud: [
+      { w: '六座空间实用', cnt: 1120, type: 'good' },
+      { w: '魔毯悬架舒服', cnt: 880, type: 'good' },
+      { w: '冰箱彩电带娃神车', cnt: 790, type: 'good' },
+      { w: '800V新款快充', cnt: 540, type: 'good' },
+      { w: '开船感偏软', cnt: 320, type: 'bad' },
+      { w: '越野通过性一般', cnt: 240, type: 'bad' },
+      { w: '街车撞款率高', cnt: 190, type: 'bad' }
+    ],
+    goodTags: ['六座家庭空间标杆 (1120)', '魔毯空悬舒适 (880)', '彩电冰箱全家满意 (790)'],
+    badTags: ['底盘偏软有开船感 (320)', '非铺装路通过性弱 (240)', '街头同款太多 (190)']
+  },
+  tank500: {
+    name: '坦克500 Hi4-Z',
+    dcdScore: 4.61, dcdCount: 980,
+    ahScore: 4.59, ahCount: 760,
+    dims: [4.6, 4.5, 4.6, 4.4, 4.7, 4.9, 4.4],
+    wordCloud: [
+      { w: '200km纯电实用', cnt: 490, type: 'good' },
+      { w: '645kW动力暴躁', cnt: 420, type: 'good' },
+      { w: 'VLA智驾进步大', cnt: 310, type: 'good' },
+      { w: '越野圈层认可', cnt: 295, type: 'good' },
+      { w: '车机生态一般', cnt: 180, type: 'bad' },
+      { w: '车身重转弯半径大', cnt: 155, type: 'bad' },
+      { w: '城市停车不便', cnt: 130, type: 'bad' }
+    ],
+    goodTags: ['200km+纯电续航 (490)', '645kW强悍动力 (420)', '越野圈层口碑稳 (295)'],
+    badTags: ['车机与座舱生态一般 (180)', '无后轮转向掉头不便 (155)', '城市通勤略笨重 (130)']
+  },
+  lixiang_l7: {
+    name: '理想L7',
+    dcdScore: 4.59, dcdCount: 3120,
+    ahScore: 4.57, ahCount: 2640,
+    dims: [4.6, 4.6, 4.8, 4.5, 4.5, 4.2, 4.5],
+    wordCloud: [
+      { w: '皇后座极度舒适', cnt: 1240, type: 'good' },
+      { w: '大五座后备箱大', cnt: 960, type: 'good' },
+      { w: '终端优惠合适', cnt: 640, type: 'good' },
+      { w: '外观审美疲劳', cnt: 380, type: 'bad' },
+      { w: '缺少硬派气场', cnt: 270, type: 'bad' }
+    ],
+    goodTags: ['大五座皇后座舒适 (1240)', '后备箱装载力强 (960)'],
+    badTags: ['家族套娃审美疲劳 (380)', '只适合公路行驶 (270)']
+  },
+  wenjie_m7: {
+    name: '问界M7',
+    dcdScore: 4.56, dcdCount: 4120,
+    ahScore: 4.54, ahCount: 3560,
+    dims: [4.3, 4.4, 4.6, 4.8, 4.5, 4.1, 4.7],
+    wordCloud: [
+      { w: '华为智驾性价比高', cnt: 1680, type: 'good' },
+      { w: '城区NOA好用', cnt: 1290, type: 'good' },
+      { w: '底盘质感一般', cnt: 520, type: 'bad' },
+      { w: '外观偏老气', cnt: 410, type: 'bad' }
+    ],
+    goodTags: ['25万级华为智驾真香 (1680)', '大五/六座可选 (1290)'],
+    badTags: ['底盘滤震高级感不足 (520)', '造型不够硬朗豪华 (410)']
+  },
+  lixiang_l6: {
+    name: '理想L6',
+    dcdScore: 4.60, dcdCount: 3890,
+    ahScore: 4.58, ahCount: 3110,
+    dims: [4.6, 4.5, 4.6, 4.4, 4.5, 4.2, 4.8],
+    wordCloud: [
+      { w: '25万级性价比之王', cnt: 1540, type: 'good' },
+      { w: '年轻家庭首选', cnt: 1120, type: 'good' },
+      { w: '无空气悬架', cnt: 490, type: 'bad' },
+      { w: '纯电续航偏小', cnt: 360, type: 'bad' }
+    ],
+    goodTags: ['25万入门门槛低 (1540)', '得房率高 (1120)'],
+    badTags: ['全系无空悬 (490)', '纯电续航较短 (360)']
+  },
+  wenjie_m9: {
+    name: '问界M9',
+    dcdScore: 4.81, dcdCount: 2210,
+    ahScore: 4.78, ahCount: 1840,
+    dims: [4.7, 4.8, 4.9, 4.9, 4.7, 4.4, 4.0],
+    wordCloud: [
+      { w: '科技旗舰天花板', cnt: 1180, type: 'good' },
+      { w: '百万像素大灯', cnt: 860, type: 'good' },
+      { w: '商务排面拉满', cnt: 740, type: 'good' },
+      { w: '价格门槛50万级', cnt: 480, type: 'bad' },
+      { w: '不适合硬派越野', cnt: 210, type: 'bad' }
+    ],
+    goodTags: ['50万级科技排面 (1180)', '零重力+投影巨幕 (860)'],
+    badTags: ['售价高昂 (480)', '纯公路豪华取向 (210)']
+  }
+};
+
+const KOUBEI_REVIEWS = [
+  {
+    modelId: 'freelander8', modelName: '神行者8 · 2026款 六座 MAX+',
+    portal: '懂车帝', city: '杭州', price: '36.99万', mileage: '2,400km', score: '4.7',
+    author: '杭州路虎老粉转电',
+    good: '最满意是华为乾崑ADS 5和路虎底盘的结合！896线激光雷达晚上下雨走高架稳得一批；46.3寸8K远端屏视野完全不挡视线，还有±10°后轮转向，5.18米的车在老小区掉头一把过。',
+    bad: '车重确实接近3吨，跑高速如果一直亏电状态油耗会到8.5L左右；另外亲戚看到FREELANDER标还要问一句是什么牌子，没挂绿方标少点虚荣心。',
+    summary: '如果你和我一样既要全家六座舒适+华为智驾，又舍不得路虎的通过性，这台车在35万级几乎没有替代品。',
+    tags: ['华为ADS 5稳', '46.3寸8K屏', '后轮转向灵活', '车重亏电油耗高', '新标认知度低']
+  },
+  {
+    modelId: 'freelander8', modelName: '神行者8 · 2026款 五座 MAX',
+    portal: '汽车之家', city: '成都', price: '31.99万', mileage: '1,850km', score: '4.6',
+    author: '川西自驾阿凯',
+    good: '周末刚去了一趟四姑娘山，三把锁+双腔空悬走碎石泥泞路太从容了，60.3kWh宁德骁遥电池平时在成都通勤310km纯电两周才充一次，6C超充补能飞快。',
+    bad: '10月底提车后看到11月广州车展又出了新金融免息方案，心理稍微有点落差；另外希望4S/售后网点能再开快一点。',
+    summary: '刚刚拿了轩辕奖年度汽车确实实至名归，机械素质比同价位纯奶爸车高出一个档次。',
+    tags: ['三把锁脱困强', '310km纯电真香', '双腔空悬舒适', '权益变化落差', '售后网点待加密']
+  },
+  {
+    modelId: 'bao8', modelName: '方程豹 豹8 · 2026款 闪充六座版',
+    portal: '懂车帝', city: '深圳', price: '42.78万', mileage: '3,100km', score: '4.6',
+    author: '深圳越野大鹏',
+    good: '比亚迪DMO动力响应极其狂暴，云辇-P过坑如履平地，加上华为ADS智驾跑长途高速很省心。',
+    bad: '落地超42万价格确实不便宜，纯电续航日常用还是偏短，非承载车身跑120km/h以上风噪比承载式SUV明显。',
+    summary: '硬派方盒子里的尖子生，但预算卡在35万左右的话性价比不如竞品。',
+    tags: ['DMO动力猛', '云辇-P滤震好', '华为智驾加持', '价格偏贵', '高速风噪明显']
+  },
+  {
+    modelId: 'wenjie_m8', modelName: '问界M8 · 2026款 增程Ultra六座',
+    portal: '汽车之家', city: '上海', price: '39.98万', mileage: '4,200km', score: '4.7',
+    author: '浦东科技奶爸',
+    good: '鸿蒙座舱和华为手机无缝流转用惯了真回不去，ADS城区智驾几乎零接管，二排零重力座椅家人赞不绝口。',
+    bad: '等车等了一个多月，另外底盘偏城市公路调校，去露营遇到稍微深一点的泥泞坑洼就不太敢硬闯。',
+    summary: '纯城市+高速商务家庭首选，不走烂路闭眼入。',
+    tags: ['鸿蒙座舱丝滑', '华为ADS智驾强', '二排零重力舒服', '等车周期长', '无硬派越野能力']
+  },
+  {
+    modelId: 'lixiang_l8', modelName: '理想L8 · 2026款 800V Ultra',
+    portal: '懂车帝', city: '北京', price: '38.98万', mileage: '2,900km', score: '4.6',
+    author: '朝阳二胎奶爸',
+    good: '六座布局和冰箱彩电大沙发对孩子太友好了，2026款升级800V主动悬架后支撑比老款好不少。',
+    bad: '连续变道还是能感觉到一点大车的摇晃感，出门露营只敢走铺装路，且小区地库里一眼望去全是理想。',
+    summary: '把家庭舒适做到极致，但在个性和越野通过性上比较平淡。',
+    tags: ['六座空间实用', '魔毯悬架舒服', '冰箱彩电带娃神车', '开船感偏软', '街车撞款率高']
+  },
+  {
+    modelId: 'tank500', modelName: '坦克500 Hi4-Z · 2026款 智享版',
+    portal: '汽车之家', city: '西安', price: '37.50万', mileage: '3,600km', score: '4.6',
+    author: '秦岭穿越大伟',
+    good: '200km+纯电续航终于解决了老款短板，645kW动力爬坡简直像平路，Coffee Pilot 4 VLA智驾比以前聪明很多。',
+    bad: '没有后轮转向在城里掉头半径太大，车机应用生态和屏幕精致度跟一线新势力比还有差距。',
+    summary: '重度越野玩家的心头好，但城区精致通勤略显粗犷。',
+    tags: ['200km纯电实用', '645kW动力暴躁', 'VLA智驾进步大', '车机生态一般', '车身重转弯半径大']
+  }
+];
+
+let koubeiKeywordFilter = '';
+
+function renderKoubeiView() {
+  const compId = document.getElementById('koubeiCompSelect') ? document.getElementById('koubeiCompSelect').value : 'bao8';
+  const selfData = KOUBEI_DATA.freelander8;
+  const compData = KOUBEI_DATA[compId] || KOUBEI_DATA.bao8;
+  koubeiKeywordFilter = '';
+
+  const badge = document.getElementById('koubeiChartBadge');
+  if (badge) badge.textContent = `${selfData.name} vs ${compData.name}`;
+  const cloudTitle = document.getElementById('koubeiCloudCompTitle');
+  if (cloudTitle) cloudTitle.textContent = `${compData.name} · 车主口碑词云`;
+
+  // 1. 双平台综合评分卡
+  const scoreEl = document.getElementById('koubeiScoreCards');
+  if (scoreEl) {
+    scoreEl.innerHTML = [selfData, compData].map((d, idx) => `
+      <div class="score-box" style="${idx === 0 ? 'border-left:4px solid var(--brand-primary);' : 'border-left:4px solid var(--brand-accent);margin-bottom:0;'}">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--ink-secondary);margin-bottom:4px;">${d.name}</div>
+          <div class="score-big">${((d.dcdScore + d.ahScore) / 2).toFixed(2)}<small style="font-size:13px;color:var(--ink-muted);margin-left:3px;">/5.0</small></div>
+        </div>
+        <div style="flex:1;font-size:12px;line-height:1.7;color:var(--ink-secondary);">
+          <div><span class="portal-badge dcd">懂车帝</span> <b>${d.dcdScore}</b> 分（${d.dcdCount.toLocaleString()} 条认证口碑）</div>
+          <div><span class="portal-badge ah">汽车之家</span> <b>${d.ahScore}</b> 分（${d.ahCount.toLocaleString()} 条车主口碑）</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // 2. 7大维度 ECharts 对比柱状图
+  if (chartKoubeiDim) {
+    const dims = ['外观', '内饰', '空间', '智驾配置', '动力续航', '操控越野', '性价比'];
+    chartKoubeiDim.setOption({
+      tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+      legend: { data: [selfData.name, compData.name], top: 0, textStyle: { fontSize: 11 } },
+      grid: { left: 42, right: 20, top: 32, bottom: 24 },
+      xAxis: { type: 'category', data: dims, axisLabel: { fontSize: 11 } },
+      yAxis: { type: 'value', min: 3.5, max: 5.0, axisLabel: { fontSize: 10 } },
+      series: [
+        { name: selfData.name, type: 'bar', data: selfData.dims, barWidth: '30%', itemStyle: { color: '#0e5a52', borderRadius: [4, 4, 0, 0] } },
+        { name: compData.name, type: 'bar', data: compData.dims, barWidth: '30%', itemStyle: { color: '#4f46e5', borderRadius: [4, 4, 0, 0] } }
+      ]
+    }, true);
+  }
+
+  // 3. 口碑词云对比
+  renderKoubeiWordClouds(selfData, compData);
+
+  // 4. 最满意/最不满意胶囊标签对比
+  const tagsEl = document.getElementById('koubeiTagsSplit');
+  if (tagsEl) {
+    tagsEl.innerHTML = [selfData, compData].map(d => `
+      <div style="background:var(--bg-page);border-radius:var(--radius-sm);padding:12px 14px;">
+        <div style="font-size:12.5px;font-weight:700;margin-bottom:6px;">${d.name} 高频口碑总结</div>
+        <div class="k-tag-list">
+          ${d.goodTags.map(t => `<span class="k-tag good">👍 ${t}</span>`).join('')}
+          ${d.badTags.map(t => `<span class="k-tag bad">⚠️ ${t}</span>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderKoubeiReviews();
+}
+
+function renderKoubeiWordClouds(selfData, compData) {
+  const renderCloudBox = (elId, words) => {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    const maxCnt = Math.max(...words.map(x => x.cnt));
+    el.innerHTML = words.map(item => {
+      const ratio = item.cnt / maxCnt;
+      const size = (12 + ratio * 10).toFixed(1);
+      const color = item.type === 'good' ? 'var(--pos-color)' : 'var(--neg-color)';
+      const bg = item.type === 'good' ? 'var(--pos-soft)' : 'var(--neg-soft)';
+      return `<span class="topic-tag" style="font-size:${size}px;color:${color};background:${bg};border-color:transparent;" onclick="filterKoubeiByWord('${item.w}')">${item.w} <span class="cnt">${item.cnt}</span></span>`;
+    }).join('');
+  };
+  renderCloudBox('koubeiWordCloudSelf', selfData.wordCloud);
+  renderCloudBox('koubeiWordCloudComp', compData.wordCloud);
+}
+
+function filterKoubeiByWord(word) {
+  koubeiKeywordFilter = koubeiKeywordFilter === word ? '' : word;
+  renderKoubeiReviews();
+  if (koubeiKeywordFilter) {
+    showToast(`🔍 已按口碑热词「${word}」筛选下方认证车主长评（再次点击取消）`);
+  }
+}
+
+function renderKoubeiReviews() {
+  const compId = document.getElementById('koubeiCompSelect') ? document.getElementById('koubeiCompSelect').value : 'bao8';
+  const portalF = document.getElementById('koubeiPortalFilter') ? document.getElementById('koubeiPortalFilter').value : 'all';
+  const modelF = document.getElementById('koubeiModelFilter') ? document.getElementById('koubeiModelFilter').value : 'all';
+
+  let list = KOUBEI_REVIEWS.filter(r => r.modelId === 'freelander8' || r.modelId === compId || modelF === 'freelander8');
+  if (modelF === 'freelander8') list = KOUBEI_REVIEWS.filter(r => r.modelId === 'freelander8');
+  else if (modelF === 'comp') list = KOUBEI_REVIEWS.filter(r => r.modelId === compId);
+  if (portalF !== 'all') list = list.filter(r => r.portal === portalF);
+  if (koubeiKeywordFilter) {
+    list = list.filter(r => (r.tags && r.tags.includes(koubeiKeywordFilter)) || r.good.includes(koubeiKeywordFilter) || r.bad.includes(koubeiKeywordFilter));
+  }
+
+  const cntEl = document.getElementById('koubeiReviewCount');
+  if (cntEl) cntEl.textContent = `${list.length} 条认证口碑样本`;
+  const box = document.getElementById('koubeiReviewList');
+  if (!box) return;
+  if (list.length === 0) {
+    box.innerHTML = '<div style="text-align:center;padding:24px;color:var(--ink-muted);font-size:12.5px;">当前筛选条件下暂无对应口碑样本（该竞品可通过上方词云与7维对比查看全量汇总）</div>';
+    return;
+  }
+  box.innerHTML = list.map(r => `
+    <div class="review-card">
+      <div class="review-head">
+        <div>
+          <span class="portal-badge ${r.portal === '懂车帝' ? 'dcd' : 'ah'}">${r.portal}认证车主</span>
+          <b style="margin-left:6px;">${r.author}</b>
+          <span style="color:var(--ink-muted);margin-left:8px;">${r.modelName}</span>
+        </div>
+        <div style="color:var(--ink-muted);">
+          ${r.city} · 裸车/权益 ${r.price} · 行驶 ${r.mileage} · <b style="color:var(--brand-primary);font-size:13px;">★ ${r.score}</b>
+        </div>
+      </div>
+      <div class="review-body">
+        <div><b class="good-lbl">【最满意】</b>${r.good}</div>
+        <div><b class="bad-lbl">【最不满意】</b>${r.bad}</div>
+        <div style="margin-top:4px;color:var(--ink-primary);"><b>【综合评价】</b>${r.summary}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+/* ================= 9. 页面加载入口 ================= */
+window.addEventListener('DOMContentLoaded', () => {
+  renderTagCloud();
+  renderOverviewFeed();
+  renderTopicClusters();
+  renderSourcesMonitor();
+  renderFeedTable(globalState.feedList);
+  renderCompMatrix();
+  renderPlaybook(currentPlaybookId);
+  renderCompWatchFeed();
+  initCharts();
+  if (window.__FREELANDER_LIVE_SNAPSHOT__) {
+    ingestLiveData(window.__FREELANDER_LIVE_SNAPSHOT__);
+  }
+
+  restartTimer();
+
+  window.addEventListener('resize', () => {
+    [chartTrend, chartChannel, chartSentiment, chartRadar, chartCompeteBar, chartRegion, chartMilestones, chartKoubeiDim].forEach(c => c && c.resize());
+  });
+});
+</script>
+</body>
+</html>
