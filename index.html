@@ -959,19 +959,9 @@
     <div class="card">
       <div class="card-title">
         <span>2026 全周期关键节点大事件与声量爆发轴</span>
-        <span class="card-badge">全景回顾</span>
+        <span class="card-badge">事件直接标注于声量轴 · 悬停查看详情</span>
       </div>
-      <div id="chartMilestones" class="chart-box" style="height:360px;"></div>
-      <div style="margin-top:14px;padding:12px;border-radius:var(--radius-sm);background:var(--bg-page);font-size:12px;line-height:1.6;">
-        <b>大事件纪要：</b><br>
-        • 2026-03-31：上海品牌全球首秀，确立「合资3.0」模式豪华新能源地位。<br>
-        • 2026-08月中旬：大六座版开启预售，48小时小订破万。<br>
-        • 2026-09-03：全球上市发布会，限时权益价 28.99 万元起，12小时大定破 5,000 台。<br>
-        • 2026-09-19：大六座版全国批量交付开启。<br>
-        • 2026-10月底：阿那亚嘉年华大五座版全球上市并开启交付，累计交付达 1,680 台。<br>
-        • 2026-11-15：广州车展全系亮相，11月交付约 1,104 台，产能爬坡攻坚。<br>
-        • 2026-12：荣获第十四届轩辕奖「中国年度汽车」，专业奖项热度大幅攀升。
-      </div>
+      <div id="chartMilestones" class="chart-box" style="height:470px;"></div>
     </div>
   </div>
 </div>
@@ -2000,36 +1990,89 @@ function renderRegionChart() {
 }
 
 function renderMilestonesChart() {
-  const dates = ['03/31', '08月中', '09/03', '09/19', '10月底', '11月中', '12月上'];
-  const labels = ['上海首秀', '大六座预售', '全球上市', '首批交付', '大五座交付', '广州车展', '轩辕奖年度车'];
-  const vols = [4200, 7800, 15600, 8900, 7200, 8100, 11400];
+  const milestones = [
+    { date: '03/31', title: '上海首秀', badge: '合资3.0品牌首秀', vol: 4200, desc: '上海品牌全球首秀，确立「合资3.0」模式豪华新能源定位' },
+    { date: '08月中', title: '大六座预售', badge: '48h小订破万', vol: 7800, desc: '大六座版开启预售（34.99–45.99万），48小时小订破万' },
+    { date: '09/03', title: '全球上市', badge: '28.99万起·12h大定5k', vol: 15600, desc: '全球上市发布会，限时权益价28.99万起，12小时大定破5,000台' },
+    { date: '09/19', title: '首批交付', badge: '六座全国交付', vol: 8900, desc: '神行者8大六座版全国批量交付正式开启' },
+    { date: '10月底', title: '五座上市', badge: '阿那亚·累计1,680台', vol: 7200, desc: '阿那亚嘉年华大五座版上市并开启交付，截至10/31累计交付1,680台' },
+    { date: '11月中', title: '广州车展', badge: '11月交付约1,104台', vol: 8100, desc: '广州车展全系亮相并推金融免息方案，11月交付约1,104台爬坡攻坚' },
+    { date: '12月上', title: '轩辕奖年度车', badge: '第14届中国年度汽车', vol: 11400, desc: '荣膺第十四届轩辕奖「中国年度汽车」，专业奖项口碑显著拉升' }
+  ];
+
+  const dark = document.documentElement.getAttribute('data-theme') === 'dark';
+  const badgeBg = dark ? '#1e293b' : '#ffffff';
+  const badgeBorder = dark ? '#334155' : '#cbd5e1';
+  const badgeText = dark ? '#f8fafc' : '#0f172a';
 
   chartMilestones.setOption({
     tooltip: {
       trigger: 'axis',
       formatter: (params) => {
         const idx = params[0].dataIndex;
-        return `<b>${dates[idx]} ${labels[idx]}</b><br>全网爆发声量：${params[0].data} 条`;
+        const m = milestones[idx];
+        return `<div style="max-width:260px;white-space:normal;line-height:1.5;">
+          <b>${m.date} · ${m.title}</b><br>
+          <span style="color:#0e5a52;font-weight:700;">声量爆发指数：${m.vol.toLocaleString()}</span><br>
+          ${m.desc}
+        </div>`;
       }
     },
-    grid: { left: 45, right: 30, top: 30, bottom: 25 },
-    xAxis: { type: 'category', data: dates, axisLabel: { fontSize: 11 } },
-    yAxis: { type: 'value', name: '声量爆发指数', axisLabel: { fontSize: 10 } },
+    grid: { left: 52, right: 36, top: 48, bottom: 52 },
+    xAxis: {
+      type: 'category',
+      data: milestones.map(m => `${m.date}\n${m.title}`),
+      axisLabel: { fontSize: 11, lineHeight: 16, interval: 0, color: dark ? '#cbd5e1' : '#334155', fontWeight: 600 }
+    },
+    yAxis: {
+      type: 'value',
+      name: '声量爆发指数',
+      max: 19000,
+      axisLabel: { fontSize: 10, color: dark ? '#94a3b8' : '#64748b' },
+      splitLine: { lineStyle: { color: dark ? '#1e293b' : '#f1f5f9' } }
+    },
     series: [{
       type: 'line',
       smooth: true,
-      data: vols,
+      data: milestones.map((m, i) => ({
+        value: m.vol,
+        label: {
+          show: true,
+          position: i % 2 === 1 ? 'bottom' : 'top',
+          distance: 10,
+          formatter: `{t|${m.badge}}\n{v|${m.vol.toLocaleString()}}`,
+          backgroundColor: badgeBg,
+          borderColor: i === 2 || i === 6 ? '#0e5a52' : badgeBorder,
+          borderWidth: 1,
+          borderRadius: 6,
+          padding: [5, 8],
+          shadowColor: 'rgba(15,23,42,0.08)',
+          shadowBlur: 6,
+          rich: {
+            t: { fontSize: 10.5, fontWeight: 700, color: badgeText, lineHeight: 15 },
+            v: { fontSize: 10, fontWeight: 600, color: '#0e5a52', align: 'center', lineHeight: 14 }
+          }
+        }
+      })),
       lineStyle: { width: 3, color: '#0e5a52' },
+      itemStyle: { color: '#0e5a52', borderColor: '#fff', borderWidth: 2 },
       symbol: 'circle',
-      symbolSize: 8,
+      symbolSize: 10,
+      markLine: {
+        silent: true,
+        symbol: 'none',
+        lineStyle: { type: 'dashed', color: dark ? '#334155' : '#cbd5e1', width: 1 },
+        label: { show: false },
+        data: milestones.map((_, idx) => ({ xAxis: idx }))
+      },
       areaStyle: {
         color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-          { offset: 0, color: 'rgba(14, 90, 82, 0.4)' },
+          { offset: 0, color: 'rgba(14, 90, 82, 0.35)' },
           { offset: 1, color: 'rgba(14, 90, 82, 0.02)' }
         ])
       }
     }]
-  });
+  }, true);
 }
 
 /* ================= 3. DOM 动态组件渲染 ================= */
