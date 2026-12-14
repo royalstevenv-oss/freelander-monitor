@@ -755,6 +755,42 @@
   @media(max-width: 1100px) {
     .koubei-hero, .koubei-tags-split { grid-template-columns: 1fr; }
   }
+  @media(max-width: 768px) {
+    body { padding: 10px 12px 24px; }
+    header { padding: 12px 14px; }
+    .nav-tabs { width: 100%; overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+    .nav-tab { white-space: nowrap; flex-shrink: 0; }
+    .header-controls { width: 100%; flex-wrap: wrap; }
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .drawer { width: 100%; right: -100%; }
+  }
+  .drop-zone {
+    border: 2px dashed var(--border-light);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    text-align: center;
+    background: var(--bg-page);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+  .drop-zone.dragover {
+    border-color: var(--brand-primary);
+    background: var(--pos-soft);
+  }
+  .ticket-status {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .ticket-status.pending { background: var(--neg-soft); color: var(--neg-color); }
+  .ticket-status.responded { background: var(--warn-soft); color: var(--warn-color); }
+  .ticket-status.observing { background: var(--neu-soft); color: var(--brand-accent); }
+  .ticket-status.closed { background: var(--pos-soft); color: var(--pos-color); }
 
   footer {
     margin-top: 24px;
@@ -964,6 +1000,54 @@
       <div id="chartMilestones" class="chart-box" style="height:470px;"></div>
     </div>
   </div>
+
+  <div class="card">
+    <div class="card-title">
+      <span>舆情负面 → 试驾战败流失归因与转化权重参考</span>
+      <span class="card-badge">指导市场/公关预算优先度</span>
+    </div>
+    <table class="feed-table">
+      <thead>
+        <tr>
+          <th>核心卡点议题</th>
+          <th>全网负面占比</th>
+          <th>估算战败流失权重</th>
+          <th>主要流向竞品</th>
+          <th>高 ROI 破局动作</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>独立 FREELANDER 新标认知落差</b></td>
+          <td>18%</td>
+          <td><b style="color:var(--neg-color)">34%（第一卡点）</b></td>
+          <td>问界M8 / 理想L8</td>
+          <td>强化“捷豹路虎78年全地形底蕴 + 轩辕奖年度汽车”双背书，降低亲友认知成本</td>
+        </tr>
+        <tr>
+          <td><b>近3吨车重 + 1.5T 亏电油耗顾虑</b></td>
+          <td>14%</td>
+          <td><b style="color:var(--warn-color)">26%</b></td>
+          <td>理想L7 / 方程豹 豹8</td>
+          <td>投放《60.3kWh 纯电 310km 通勤 + 800V 亏电实测》硬核长图文与媒体实测</td>
+        </tr>
+        <tr>
+          <td><b>限时权益价波动与保值率担忧</b></td>
+          <td>24%</td>
+          <td><b style="color:var(--warn-color)">21%</b></td>
+          <td>理想L8 / 问界M7</td>
+          <td>锁定官方权益透明口径，突出首批车主终身质保/充电权益，稳定准车主预期</td>
+        </tr>
+        <tr>
+          <td><b>独立渠道售后网点覆盖密度</b></td>
+          <td>16%</td>
+          <td><b style="color:var(--ink-secondary)">19%</b></td>
+          <td>问界M8 / 坦克500 Hi4-Z</td>
+          <td>门店话术前置展示联合交付中心网络与专属管家免费上门取送车服务</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 
 <!-- ================= TAB 3: 实时舆情流工作台 (view-feed) ================= -->
@@ -1031,6 +1115,17 @@
         <button class="comp-pill" onclick="setCompCamp('offroad', this)">硬派全地形战线 (豹8/坦克500 Hi4-Z)</button>
       </div>
       <span style="font-size:12px;color:var(--ink-muted);margin-left:auto;" id="compSummaryMeta">在监竞品：8 款直接/跨级竞品 ｜ 最高威胁：方程豹 豹8 · 问界M8 · 理想L8</span>
+    </div>
+    <div class="filter-bar" style="margin-top:10px;margin-bottom:0;padding-top:10px;border-top:1px dashed var(--border-light);">
+      <span style="font-size:12px;font-weight:700;">战区攻防偏好：</span>
+      <select class="ctrl-select" id="regionFocusSelect" onchange="onRegionFocusChange()">
+        <option value="national" selected>全国大盘均值</option>
+        <option value="east">华东战区（江浙沪）</option>
+        <option value="south">华南战区（广深闽）</option>
+        <option value="southwest">西南/西北战区（川渝陕）</option>
+        <option value="north">华北战区（京津鲁）</option>
+      </select>
+      <span id="regionFocusHint" style="font-size:12px;color:var(--brand-primary);font-weight:600;">全国策略：主推「轩辕奖年度车 + 华为ADS 5 + 310km纯电 + 三把锁」全能旗舰定位。</span>
     </div>
   </div>
 
@@ -1263,12 +1358,36 @@ socket.onmessage = (event) => {
   const data = JSON.parse(event.data);
   ingestLiveData(data); // 更新图表与推送流
 };</pre>
-        <div style="display:flex;gap:10px;margin-top:10px;">
-          <button class="ctrl-btn" onclick="triggerJsonImport()">📂 导入自定义舆情 JSON</button>
-          <button class="ctrl-btn" onclick="resetDemoData()">🔄 重置模拟器数据</button>
+        <div class="drop-zone" id="importDropZone" onclick="document.getElementById('csvJsonFileInput').click()" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleFileDrop(event)">
+          📂 点击选择或拖拽 <b>.csv / .json</b> 舆情表到此处（支持懂车帝/新榜/飞瓜导出表纯前端解析，数据不出本地）
+          <input type="file" id="csvJsonFileInput" accept=".csv,.json" style="display:none" onchange="handleFileSelect(event)">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="ctrl-btn primary" onclick="document.getElementById('csvJsonFileInput').click()">📂 导入 CSV / JSON</button>
+          <button class="ctrl-btn" onclick="downloadSnapshotJs()">💾 导出覆盖版 live_data.js</button>
+          <button class="ctrl-btn" onclick="resetDemoData()">🔄 重置基线</button>
         </div>
       </div>
     </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title">
+      <span>公关处置闭环工单台账（本地持久化 · 从舆情详情抽屉派单）</span>
+      <span class="card-badge" id="ticketCountBadge">0 条工单</span>
+    </div>
+    <table class="feed-table">
+      <thead>
+        <tr>
+          <th style="width:110px;">派单时间</th>
+          <th style="width:90px;">平台</th>
+          <th>舆情标题与应对动作</th>
+          <th style="width:95px;">当前状态</th>
+          <th style="width:140px;">流转操作</th>
+        </tr>
+      </thead>
+      <tbody id="ticketTableBody"></tbody>
+    </table>
   </div>
 </div>
 
@@ -1305,7 +1424,7 @@ socket.onmessage = (event) => {
       【正向扩散建议】建议官方微博、微信公众号及经销商矩阵号积极转发该专业背书内容，突出评委会对“机械底盘与高阶智驾双优”的评价。
     </div>
     <div style="margin-top:12px;display:flex;gap:8px;">
-      <button class="ctrl-btn primary" onclick="alert('已加入重点追踪舆情工单池！')">📌 加入处置工作台</button>
+      <button class="ctrl-btn primary" onclick="addToTicketBoard()">📌 加入处置工作台</button>
       <button class="ctrl-btn" onclick="copyDrawerAction()">复制策略建议</button>
     </div>
   </div>
@@ -2215,9 +2334,12 @@ function filterByTag(tagName) {
 }
 
 /* ================= 5. 详情抽屉 Drawer 控制 ================= */
+let currentDrawerItem = null;
+
 function openDrawer(id) {
   const item = globalState.feedList.find(x => x.id === id);
   if (!item) return;
+  currentDrawerItem = item;
 
   document.getElementById('drawerBadge').className = `feed-badge ${item.senti}`;
   document.getElementById('drawerBadge').textContent = item.senti === 'pos' ? '正面好评' : item.senti === 'neg' ? '负面预警' : '中性资讯';
@@ -2299,7 +2421,276 @@ function onScopeChange() {
 
 function onTimeWindowChange() {
   globalState.timeWindow = document.getElementById('timeWindowSelect').value;
-  // 仅作平滑缩放提示
+  const winCfg = {
+    '1h': { points: 12, stepMs: 300000, scale: 0.08, fmt: d => d.toTimeString().slice(0, 5) },
+    '24h': { points: 24, stepMs: 3600000, scale: 1.0, fmt: d => d.getHours() + ':00' },
+    '7d': { points: 7, stepMs: 86400000, scale: 6.2, fmt: d => `${d.getMonth() + 1}/${d.getDate()}` },
+    '30d': { points: 30, stepMs: 86400000, scale: 24.5, fmt: d => `${d.getMonth() + 1}/${d.getDate()}` }
+  }[globalState.timeWindow] || { points: 24, stepMs: 3600000, scale: 1.0, fmt: d => d.getHours() + ':00' };
+
+  const now = Date.now();
+  globalState.trendTime = [];
+  globalState.trendVol = [];
+  globalState.trendNsr = [];
+  const basePoint = Math.round((12480 * winCfg.scale) / winCfg.points);
+  for (let i = winCfg.points - 1; i >= 0; i--) {
+    const d = new Date(now - i * winCfg.stepMs);
+    globalState.trendTime.push(winCfg.fmt(d));
+    globalState.trendVol.push(Math.max(40, Math.round(basePoint * (0.78 + Math.random() * 0.44))));
+    globalState.trendNsr.push(Math.round(69 + Math.random() * 7));
+  }
+  const scaledTotal = Math.round(12480 * winCfg.scale);
+  const scaledProd = Math.round(8490 * winCfg.scale);
+  globalState.totalVol = scaledTotal;
+  globalState.prodVol = scaledProd;
+  document.getElementById('kpiTotalVol').textContent = scaledTotal.toLocaleString();
+  document.getElementById('kpiProdVol').textContent = scaledProd.toLocaleString();
+  renderTrendChart && chartTrend && renderTrendChart();
+  showToast(`⏱️ 已切换至 ${globalState.timeWindow.toUpperCase()} 监测时间窗`);
+}
+
+function onRegionFocusChange() {
+  const sel = document.getElementById('regionFocusSelect');
+  const hint = document.getElementById('regionFocusHint');
+  if (!sel || !hint) return;
+  const tips = {
+    national: '全国策略：主推「轩辕奖年度车 + 华为ADS 5 + 310km纯电 + 三把锁」全能旗舰定位。',
+    east: '华东战区（江浙沪）：高净值家庭密集，重点对标理想L8/问界M8，放大「46.3寸8K屏 + 华为ADS 5 + 310km城市纯电」豪华科技体验。',
+    south: '华南战区（广深闽）：华为生态接受度极高，主攻「同享乾崑ADS 5但权益价低8万 + 800V 6C超充」，截流问界M8与豹8意向客。',
+    southwest: '西南/西北战区（川渝陕）：自驾穿越需求强，强打「路虎78年基因 + 三把锁 + 双腔空悬 + 900mm涉水」硬核全地形，压制理想L7/L8与坦克500。',
+    north: '华北战区（京津鲁）：注重牌面与冬季续航，重点展示「轩辕奖年度车 + 60.3kWh骁遥电池高寒实测 + 联合服务保障」。'
+  };
+  hint.textContent = tips[sel.value] || tips.national;
+}
+
+/* ================= 公关处置闭环工单台账 ================= */
+const TICKET_STORAGE_KEY = 'freelander_pr_tickets_v1';
+const TICKET_STAGES = [
+  { key: 'pending', label: '待研判' },
+  { key: 'responded', label: '已发声' },
+  { key: 'observing', label: '观察回落' },
+  { key: 'closed', label: '已闭环' }
+];
+
+function loadTickets() {
+  try {
+    const raw = localStorage.getItem(TICKET_STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return [
+    { id: 1001, time: '12-14 10:15', channel: '微博', title: '部分早期盲订车主讨论限时权益价28.99万起与保值率', action: '统一客服口径，强调首批终身质保与充电权益', stageIdx: 1 }
+  ];
+}
+
+function saveTickets(list) {
+  try { localStorage.setItem(TICKET_STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+}
+
+function addToTicketBoard() {
+  if (!currentDrawerItem) return;
+  const list = loadTickets();
+  if (list.some(t => t.title === currentDrawerItem.title)) {
+    showToast('ℹ️ 该条舆情已在处置工单台账中');
+    return;
+  }
+  list.unshift({
+    id: Date.now(),
+    time: new Date().toISOString().slice(5, 10) + ' ' + new Date().toTimeString().slice(0, 5),
+    channel: currentDrawerItem.channel,
+    title: currentDrawerItem.title,
+    action: currentDrawerItem.action,
+    stageIdx: 0
+  });
+  saveTickets(list);
+  renderTickets();
+  closeDrawer();
+  showToast('📌 已派单至「预警与信源 → 公关处置闭环工单台账」');
+}
+
+function advanceTicket(id) {
+  const list = loadTickets();
+  const t = list.find(x => x.id === id);
+  if (!t) return;
+  t.stageIdx = (t.stageIdx + 1) % TICKET_STAGES.length;
+  saveTickets(list);
+  renderTickets();
+}
+
+function removeTicket(id) {
+  const list = loadTickets().filter(x => x.id !== id);
+  saveTickets(list);
+  renderTickets();
+}
+
+function renderTickets() {
+  const tbody = document.getElementById('ticketTableBody');
+  const badge = document.getElementById('ticketCountBadge');
+  if (!tbody) return;
+  const list = loadTickets();
+  if (badge) badge.textContent = `${list.length} 条工单`;
+  if (!list.length) {
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted);padding:18px;">暂无工单，点击任意舆情详情抽屉中的「加入处置工作台」即可派单</td></tr>';
+    return;
+  }
+  tbody.innerHTML = list.map(t => {
+    const st = TICKET_STAGES[t.stageIdx] || TICKET_STAGES[0];
+    return `
+      <tr>
+        <td>${t.time}</td>
+        <td>${t.channel}</td>
+        <td><b>${t.title}</b><br><span style="font-size:11.5px;color:var(--ink-muted);">动作：${t.action}</span></td>
+        <td><span class="ticket-status ${st.key}">${st.label}</span></td>
+        <td>
+          <button class="ctrl-btn" style="padding:2px 7px;font-size:11px;" onclick="advanceTicket(${t.id})">推进状态</button>
+          <button class="ctrl-btn" style="padding:2px 7px;font-size:11px;color:var(--neg-color);" onclick="removeTicket(${t.id})">删除</button>
+        </td>
+      </tr>`;
+  }).join('');
+}
+
+/* ================= 纯前端 CSV / JSON 拖拽导入 ================= */
+function handleFileDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dragover');
+  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (file) processImportedFile(file);
+}
+
+function handleFileSelect(e) {
+  const file = e.target && e.target.files && e.target.files[0];
+  if (file) processImportedFile(file);
+}
+
+function processImportedFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const text = String(reader.result || '');
+    try {
+      if (file.name.toLowerCase().endsWith('.json')) {
+        const parsed = JSON.parse(text);
+        if (Array.isArray(parsed)) {
+          ingestImportedRows(parsed);
+        } else {
+          ingestLiveData(parsed);
+          showToast(`✅ 已导入 JSON 快照 (${file.name})`);
+        }
+      } else {
+        const rows = parseCsvText(text);
+        ingestImportedRows(rows);
+      }
+    } catch (err) {
+      showToast('❌ 解析失败：请确认文件为 UTF-8 编码的 CSV 或合法 JSON');
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+
+function parseCsvText(text) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim());
+  if (lines.length < 2) return [];
+  const splitRow = (row) => {
+    const out = [];
+    let cur = '', inQ = false;
+    for (let i = 0; i < row.length; i++) {
+      const ch = row[i];
+      if (ch === '"') { inQ = !inQ; continue; }
+      if (ch === ',' && !inQ) { out.push(cur.trim()); cur = ''; continue; }
+      cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  };
+  const headers = splitRow(lines[0]);
+  return lines.slice(1).map(line => {
+    const vals = splitRow(line);
+    const obj = {};
+    headers.forEach((h, i) => { obj[h] = vals[i] || ''; });
+    return obj;
+  });
+}
+
+function ingestImportedRows(rows) {
+  if (!rows.length) {
+    showToast('⚠️ 文件中未解析出有效数据行');
+    return;
+  }
+  const posKw = ['赞', '稳', '好评', '喜欢', '满意', '轩辕奖', '第一', '强'];
+  const negKw = ['差', '贵', '投诉', '吐槽', '油耗高', '降价', '保值', '延迟', '不满'];
+  const mapped = rows.slice(0, 100).map((r, i) => {
+    const title = r.title || r['标题'] || r['内容'] || r['评价内容'] || Object.values(r)[0] || '导入舆情记录';
+    const channel = r.channel || r['平台'] || r['来源'] || '导表导入';
+    const rawSenti = String(r.senti || r['情感'] || '').toLowerCase();
+    let senti = 'neu';
+    if (rawSenti.includes('pos') || rawSenti.includes('正') || rawSenti.includes('好')) senti = 'pos';
+    else if (rawSenti.includes('neg') || rawSenti.includes('负') || rawSenti.includes('差')) senti = 'neg';
+    else {
+      const p = posKw.filter(k => title.includes(k)).length;
+      const n = negKw.filter(k => title.includes(k)).length;
+      if (n > p) senti = 'neg';
+      else if (p > n) senti = 'pos';
+    }
+    return {
+      id: Date.now() + i,
+      time: (r.time || r['时间'] || new Date().toTimeString().slice(0, 5)).slice(-5),
+      channel,
+      author: r.author || r['作者'] || '导表样本',
+      senti,
+      topic: r.topic || r['议题'] || '导表导入',
+      title,
+      reads: r.reads || r['阅读量'] || '-',
+      engage: r.engage || r['互动量'] || '-',
+      reason: '由本地 CSV/JSON 导入并自动完成情感归类。',
+      action: senti === 'neg' ? '建议加入公关处置工单池并核实原帖。' : '已纳入本期监测样本。'
+    };
+  });
+
+  const posC = mapped.filter(x => x.senti === 'pos').length;
+  const negC = mapped.filter(x => x.senti === 'neg').length;
+  const total = mapped.length;
+  const posRate = +((posC / total) * 100).toFixed(1);
+  const negRate = +((negC / total) * 100).toFixed(1);
+  const neuRate = +(Math.max(0, 100 - posRate - negRate)).toFixed(1);
+  const nsrIdx = +(Math.max(35, Math.min(95, 50 + (posRate - negRate) * 0.45))).toFixed(1);
+
+  ingestLiveData({
+    updatedAt: new Date().toISOString().slice(0, 10) + ' ' + new Date().toTimeString().slice(0, 8),
+    sourceMode: 'live_rss',
+    kpis: {
+      totalVol: total,
+      prodVol: total,
+      posRate,
+      negRate,
+      neuRate,
+      nsrIdx
+    },
+    feedItems: mapped
+  });
+  showToast(`✅ 成功导入 ${mapped.length} 条真实导表数据，全盘指标与信息流已重算！`);
+}
+
+function downloadSnapshotJs() {
+  const snap = {
+    updatedAt: new Date().toISOString().slice(0, 10) + ' ' + new Date().toTimeString().slice(0, 8),
+    sourceMode: 'live_rss',
+    fetchedCount: globalState.feedList.length,
+    kpis: {
+      totalVol: globalState.totalVol,
+      prodVol: globalState.prodVol,
+      posRate: globalState.posRate,
+      negRate: globalState.negRate,
+      neuRate: globalState.neuRate,
+      nsrIdx: globalState.nsrIdx
+    },
+    feedItems: globalState.feedList.slice(0, 30),
+    compWatchFeed: COMP_WATCH_FEED.slice(0, 10)
+  };
+  const content = `// Auto-generated snapshot for FREELANDER Monitor v2.0\nwindow.__FREELANDER_LIVE_SNAPSHOT__ = ${JSON.stringify(snap)};\n`;
+  const blob = new Blob([content], { type: 'application/javascript;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'live_data.js';
+  a.click();
+  showToast('💾 已导出 live_data.js，替换同目录文件即可永久生效');
 }
 
 function exportBrief() {
@@ -3023,6 +3414,7 @@ window.addEventListener('DOMContentLoaded', () => {
   renderCompMatrix();
   renderPlaybook(currentPlaybookId);
   renderCompWatchFeed();
+  renderTickets();
   initCharts();
   if (window.__FREELANDER_LIVE_SNAPSHOT__) {
     ingestLiveData(window.__FREELANDER_LIVE_SNAPSHOT__);
