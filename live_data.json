@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 07:21:47",
+  "updatedAt": "2026-12-25 16:12:53",
   "sourceMode": "live_rss",
   "fetchedCount": 24,
   "errors": [],
@@ -13,8 +13,8 @@
   },
   "feedItems": [
     {
-      "id": 5280994,
-      "time": "07:21",
+      "id": 2419015,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -30,8 +30,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 9788633,
-      "time": "07:21",
+      "id": 1586972,
+      "time": "16:12",
       "channel": "新浪网",
       "author": "新浪网",
       "senti": "neu",
@@ -47,25 +47,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 9663454,
-      "time": "07:21",
-      "channel": "搜狐网",
-      "author": "搜狐网",
-      "senti": "neu",
-      "topic": "荣誉与口碑",
-      "title": "首月销量1104台，神行者8，成功还是失败了？",
-      "reads": "实时抓取",
-      "engage": "-",
-      "reason": "公开新闻 RSS 实时检索（关键词：神行者8），规则情感分类为 NEU。",
-      "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1PaXhNVzR6X0RaMmZvMVF0VmxrOENPYkVxYTNNQkF5VFJlbXRBMDhESnB0RXF0TTctX0VlSmtuZ3pvN0dGYlpSM2hRQWdYQ2R2OVN5T2hwNmJYVmNyallHdA?oc=5",
-      "model": "神行者8",
-      "threat": "med",
-      "tag": "实时资讯抓取"
-    },
-    {
-      "id": 4770142,
-      "time": "07:21",
+      "id": 6668412,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -81,8 +64,25 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 9788633,
-      "time": "07:21",
+      "id": 4393180,
+      "time": "16:12",
+      "channel": "汽车之家",
+      "author": "汽车之家",
+      "senti": "neu",
+      "topic": "荣誉与口碑",
+      "title": "首批神行者8车主口碑来了，评价和我想的不太一样",
+      "reads": "实时抓取",
+      "engage": "-",
+      "reason": "公开新闻 RSS 实时检索（关键词：神行者8），规则情感分类为 NEU。",
+      "action": "可纳入当期品牌/竞品传播监测周报。",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5HbGZPYS1sUFFFc256WUFjTThUb25Xc0Z0UUZ2TW5zdml0c3FVSE5TT09PNkZZWWI5eVJaTHdvbnA1Z2RjMjkxdUg1cXJyZ01tYkIwZ2w5NGp1QzQ?oc=5",
+      "model": "神行者8",
+      "threat": "med",
+      "tag": "实时资讯抓取"
+    },
+    {
+      "id": 1586972,
+      "time": "16:12",
       "channel": "新浪网",
       "author": "新浪网",
       "senti": "neu",
@@ -98,8 +98,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 5280994,
-      "time": "07:21",
+      "id": 2419015,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -115,8 +115,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 9680324,
-      "time": "07:21",
+      "id": 5237495,
+      "time": "16:12",
       "channel": "爱咖号",
       "author": "爱咖号",
       "senti": "neu",
@@ -132,18 +132,18 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 3511627,
-      "time": "07:21",
+      "id": 6668412,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
       "topic": "智驾座舱",
-      "title": "30万级增程SUV硬碰硬 问界M7和神行者8谁更懂你？",
+      "title": "大订破5000台，文飞：神行者8今年不为销量，为立品牌",
       "reads": "实时抓取",
       "engage": "-",
       "reason": "公开新闻 RSS 实时检索（关键词：FREELANDER 神行者），规则情感分类为 NEU。",
       "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0tWnJjTWVMRmU2eEFyV2ZGMEJNSmNpWi1LWFFPd014RVNhMmQwcHZQOWpHYUQxdkhBTFAyYm9tSk5ET0ozM0Vmb3BON24wanVNcUVrWFZENi1KZ1E?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFAzc1hWZURhY3FfY05wVGh4RS1ianRSTG5yQ3ItYUZMdGQyU0thQ3UyN1BTM1lfOXBSdUhNMVotZEQzVE5uWlFaaU5MS05lUlRXcTNaYVlVeFNOcnZzc3c?oc=5",
       "model": "FREELANDER 神行者",
       "threat": "med",
       "tag": "实时资讯抓取"
@@ -151,8 +151,25 @@
   ],
   "compWatchFeed": [
     {
-      "id": 7547328,
-      "time": "07:21",
+      "id": 3246731,
+      "time": "16:12",
+      "channel": "汽车之家",
+      "author": "汽车之家",
+      "senti": "neu",
+      "topic": "竞品异动",
+      "title": "40万级“全能六边形战士”？方程豹豹8配置解析",
+      "reads": "实时抓取",
+      "engage": "-",
+      "reason": "公开新闻 RSS 实时检索（关键词：方程豹 豹8），规则情感分类为 NEU。",
+      "action": "可纳入当期品牌/竞品传播监测周报。",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1SNWsyMDU2X1h4czE4cExFLTFwUGdUZmpId2F0MVVGWlQ3WWtxRkdjb28zYnE4bWVQUGJPbWh3QThGMlN5Q2J4d28zNEx3SnJnTjFJOW5RQ3FWMEk?oc=5",
+      "model": "方程豹 豹8",
+      "threat": "med",
+      "tag": "实时资讯抓取"
+    },
+    {
+      "id": 5913272,
+      "time": "16:12",
       "channel": "新浪网",
       "author": "新浪网",
       "senti": "neu",
@@ -162,14 +179,14 @@
       "engage": "-",
       "reason": "公开新闻 RSS 实时检索（关键词：方程豹 豹8），规则情感分类为 NEU。",
       "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsYU94bm9rcmh6RmpjWkRDaFFlM2Vxd1p0aFlnTFc2OThDX2VQd09adjgzZnlJNndYWTZhNHlHRnR1N2tBZVVNN2Z2akR4ZWlkSDlHQlZ3VFJkR1EtbTIxMjdfTjJhS21ETzhCeW92MFRGZw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9PSHM1aHlGeXBQOUZBenBPb2xRWUxPcklmVTA3Qk1WNjk0LWlfOXdjcEwta0FXOUlXc0tqRVNsaDBrM2thbDhKUjVqbE8tTzBmTm14UHlRdEhuYlFXZG12TndveDVSbzlDWVVqUks4elRVd0E?oc=5",
       "model": "方程豹 豹8",
       "threat": "med",
       "tag": "实时资讯抓取"
     },
     {
-      "id": 6577808,
-      "time": "07:21",
+      "id": 7881188,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -185,8 +202,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 5144790,
-      "time": "07:21",
+      "id": 4976844,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -202,25 +219,8 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 9554468,
-      "time": "07:21",
-      "channel": "汽车之家",
-      "author": "汽车之家",
-      "senti": "neu",
-      "topic": "竞品异动",
-      "title": "二手报价25.69万，方程豹豹8，行驶3.6万公里，0次过户",
-      "reads": "实时抓取",
-      "engage": "-",
-      "reason": "公开新闻 RSS 实时检索（关键词：方程豹 豹8），规则情感分类为 NEU。",
-      "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9RNVh4UUQyWWdfUHdDSVdYcGI2S3dnazNOb2ZIcjhwY0FRQVZXaHo0eTkzdkliYm5oSFI5cEctY0RpaS1sMWw5NFpLSzBudDRaaHpRR09zYmdyY2c?oc=5",
-      "model": "方程豹 豹8",
-      "threat": "med",
-      "tag": "实时资讯抓取"
-    },
-    {
-      "id": 856143,
-      "time": "07:21",
+      "id": 2873845,
+      "time": "16:12",
       "channel": "汽车之家",
       "author": "汽车之家",
       "senti": "neu",
@@ -236,8 +236,25 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 5937103,
-      "time": "07:21",
+      "id": 196623,
+      "time": "16:12",
+      "channel": "新浪网",
+      "author": "新浪网",
+      "senti": "neu",
+      "topic": "竞品异动",
+      "title": "40万以上新能源车怎么挑？问界M8/蔚来ES8/腾势N9三车硬核拆解+FAQ",
+      "reads": "实时抓取",
+      "engage": "-",
+      "reason": "公开新闻 RSS 实时检索（关键词：问界M8），规则情感分类为 NEU。",
+      "action": "可纳入当期品牌/竞品传播监测周报。",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE4xQVVRQXduWWNPMzhVNng0QUd0OWgteFFCQ3RTTzJrcm9IZ2lGOWkzN2g0WTJrQS1ya1A4N3BZSmV0dGtlMlViV3BISE5IaEpvRmo5aTh2QXN1UE5VSGJn?oc=5",
+      "model": "问界M8",
+      "threat": "med",
+      "tag": "实时资讯抓取"
+    },
+    {
+      "id": 8974519,
+      "time": "16:12",
       "channel": "新浪网",
       "author": "新浪网",
       "senti": "neu",
@@ -253,10 +270,10 @@
       "tag": "实时资讯抓取"
     },
     {
-      "id": 7437682,
-      "time": "07:21",
-      "channel": "新浪网",
-      "author": "新浪网",
+      "id": 7300712,
+      "time": "16:12",
+      "channel": "新浪财经",
+      "author": "新浪财经",
       "senti": "neu",
       "topic": "竞品异动",
       "title": "40万以上新势力的车怎么选？问界M8、理想L9、腾势N9、蔚来ES8实测横评+FAQ",
@@ -264,24 +281,7 @@
       "engage": "-",
       "reason": "公开新闻 RSS 实时检索（关键词：问界M8），规则情感分类为 NEU。",
       "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE03TVNNbC1ZYXBOdFdkTUVjd3VyZ2JZM2FOTXV2TXptVHlRZW9DZDFQS094OVdGaFR4eHctbXdJNGhZTlc5bHFaQ0p2N09McEh2aDlaaHkxaE41bkN5UEVn?oc=5",
-      "model": "问界M8",
-      "threat": "med",
-      "tag": "实时资讯抓取"
-    },
-    {
-      "id": 4894860,
-      "time": "07:21",
-      "channel": "汽车之家",
-      "author": "汽车之家",
-      "senti": "pos",
-      "topic": "竞品异动",
-      "title": "新款问界M8本周上市，续航再提升",
-      "reads": "实时抓取",
-      "engage": "-",
-      "reason": "公开新闻 RSS 实时检索（关键词：问界M8），规则情感分类为 POS。",
-      "action": "可纳入当期品牌/竞品传播监测周报。",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PVU9CeHpKUVlLNmJwdGVubkZXaS1MSFlWQXQ1QnIwb1JTMnpBNGh3aFkteGQ5WkJqT2YxVUxJZnhwYWJaMEk0b2hfSVYzMlhEeGhSeW5EY3UtVnM?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE9sODBYeEZRR1oyTEhLcG5Qb1ozX0drTFVqVzlxV2hDcm9vM2JyQ1JtRUFIVEcwZEUxZlhtZlJiV3czbkNpbktpZXQzR2E5Q0NqSFBzRk9HbHNadnpKUDM4Vkhmenh4WW9uZjhJa0JsaDczeGx6LWc2ZEh2MU93Zw?oc=5",
       "model": "问界M8",
       "threat": "med",
       "tag": "实时资讯抓取"
